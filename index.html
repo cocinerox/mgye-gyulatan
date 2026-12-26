@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindenki Gyula ellen – Gyulatan</title>
+<style>
+:root{
+  --paper:#fdf3cf; --paper2:#f3dd8c; --card:#fffdf6; --ink:#1b1d2e; --ink2:#565872; --line:#e6d4a0;
+  --fo:#6a4fa3; --fo2:#7d62b8; --sarga:#f3bb2a; --kek:#5cc4be; --lila:#8168b0; --piros:#ee7f70; --zold:#6cbc78;
+  --ok:#2f8a4a; --bad:#c23a2c; --gold:#f3bb2a;
+  --cim:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,"Trebuchet MS","Segoe UI",Ubuntu,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(circle,rgba(27,29,46,.055) 1.4px,transparent 1.6px);background-size:14px 14px;min-height:100vh}
+h1,h2,h3{font-family:var(--cim);font-weight:900;line-height:1.2;margin:.2em 0 .5em;letter-spacing:-.01em}
+h1{font-size:35px} h2{font-size:22px} h3{font-size:17px;margin-bottom:.3em}
+h3 small{font:600 13px system-ui,sans-serif;color:var(--ink2);margin-left:auto}
+p{margin:.4em 0 .7em}
+a{color:var(--fo)}
+.muted{color:var(--ink2);font-size:15px}
+.ico{width:1.3em;height:1.3em;vertical-align:-.3em;display:inline-block;flex:none}
+:focus-visible{outline:3px solid var(--fo);outline-offset:2px}
+
+/* fejléc */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:9px 20px;background:#1b1d2e;color:#fbf1df;border-bottom:4px solid var(--sarga)}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:var(--cim);font-weight:900;font-size:19px;line-height:1.1}
+.brand small{display:block;font:12px system-ui,sans-serif;opacity:.85;font-weight:400;margin-top:2px}
+.brand .logo{width:42px;height:42px}
+.hud{margin-left:auto;display:flex;align-items:center;gap:14px}
+.kbox{display:flex;align-items:center;gap:6px;background:#fbf1df;color:var(--ink);padding:3px 12px 3px 6px;border-radius:999px;font-weight:800;font-size:17px}
+.kbox .pe{font-size:20px;line-height:1.1}
+.kbox.bump{animation:bump .5s}
+.prog{width:150px;font-size:12px}
+.prog .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:2px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--sarga);transition:width .7s}
+.tbtn{background:transparent;border:1.5px solid rgba(251,241,223,.55);color:inherit;border-radius:10px;padding:5px 10px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+
+/* elrendezés */
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+main{outline:none}
+nav.side{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:0 6px 10px 0}
+.side h4{font:800 12px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:16px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:650;font-size:15px;line-height:1.3;transition:background .2s,transform .2s}
+.side a:hover{background:rgba(255,255,255,.55);transform:translateX(3px)}
+.side a.on{background:var(--card);box-shadow:0 2px 0 var(--line),inset 4px 0 0 var(--accent)}
+.side .num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);font-size:13px;flex:none;transition:background .3s}
+.side a.done .num{background:var(--ok);color:#fff}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 14px 50px}
+  nav.side{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}
+  .side .grp{display:contents} .side h4{display:none}
+  .side a{white-space:nowrap;flex:none}
+  .prog{display:none}
+  h1{font-size:28px}
+  .top{padding:8px 14px}
+}
+@media (max-width:560px){ .brand small{display:none} .brand{font-size:17px} .tbtn span{display:none} .hud{gap:8px} .card{padding:14px 15px!important} }
+
+/* fejezet */
+.kicker{font:800 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.h-ico{margin-right:10px}
+.chapter{animation:enter .45s ease-out}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;padding:18px 22px;margin:20px 0;box-shadow:4px 4px 0 var(--ink)}
+.card>h2{display:flex;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+@media (min-width:561px){.grid2:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.mini{background:var(--paper);border-radius:14px;padding:12px 14px;border:1.5px dashed var(--line)}
+.mini h3{display:flex;align-items:center;gap:8px}
+.mini p:last-child{margin-bottom:0}
+.tip{border-left:5px solid var(--gold);background:#fff0bd;padding:10px 14px;border-radius:10px;margin:12px 0}
+.tip.red{border-left-color:var(--piros);background:#fde0db}
+.tip.blue{border-left-color:var(--kek);background:#dcf2f0}
+.tip.green{border-left-color:var(--ok);background:#e0f3e2}
+.grid2>.tip,.grid3>.tip{margin:0}
+.fake{border:1.5px dashed var(--ink2);border-radius:10px;padding:5px 12px;font-size:14px;color:var(--ink2);margin:10px 0}
+ul.clean{padding-left:20px;margin:.3em 0}
+ul.clean li{margin:.3em 0}
+details.more{margin:12px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 14px}
+details.more summary{cursor:pointer;font-weight:700}
+
+/* Tódor */
+.narr{display:flex;gap:12px;align-items:flex-end;margin:6px 0 4px}
+.mascot{width:104px;height:104px;flex:none;cursor:pointer;background:none;border:0;padding:0;animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.mascot svg{width:100%;height:100%;overflow:visible}
+.mascot.hop{animation:whack .6s}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:11px 16px;max-width:680px;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
+.bubble:before{content:"";position:absolute;left:-13px;bottom:14px;border:11px solid transparent;border-right-color:var(--ink);border-left:0}
+.bubble:after{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.bubble .who{color:#6a4fa3}
+@media (max-width:560px){.mascot{width:76px;height:76px}}
+.bub{position:absolute;left:50%;top:calc(100% + 11px);translate:-50% 0;color:var(--ink);width:max-content;max-width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 14px 8px 8px;box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+.bub svg{width:46px;height:46px;flex:none}
+.bub .who{color:#6a4fa3}
+.pop{animation:pop .38s}
+.shake{animation:shake .42s}
+
+/* gombok */
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:750;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:7px 15px;border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .2s;text-decoration:none}
+.btn:hover{background:#fff0bd}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--fo);color:#fff}
+.btn.primary:hover{background:var(--fo2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
+.btn.sm{padding:3px 10px;font-size:14px;border-radius:10px}
+.btn.on{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 10px}
+.pager .primary{margin-left:auto}
+
+/* kvíz */
+.quiz{background:#fff6d6}
+.q{padding:12px 0 6px;border-top:1.5px dashed var(--line)}
+.qt{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;cursor:pointer;transition:border-color .15s,transform .15s,background .2s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink2);transform:translateY(-1px)}
+.opt.right{background:#d9eed8;border-color:var(--ok)}
+.opt.wrong{background:#fbdcd8;border-color:var(--bad);animation:shake .42s}
+.opt:disabled{cursor:default}
+.q.solved .opt:not(.right){opacity:.55}
+.qexp{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--paper);font-size:15px}
+.qdone{margin-top:14px;padding:12px 16px;border-radius:12px;background:#d9eed8;border:2px solid var(--ok);font-size:17px}
+
+/* lebegő perec, konfetti */
+.floaty{position:absolute;z-index:200;pointer-events:none;font-weight:900;color:#7a4a12;font-size:20px;display:flex;align-items:center;gap:4px;animation:floatUp 1.3s ease-out forwards;text-shadow:0 1px 0 #fff}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+
+/* fordítható kártyák */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:12px 0}
+.flip{perspective:900px;background:none;border:0;padding:0;cursor:pointer;min-height:210px;font:inherit;text-align:left;color:inherit;display:block}
+.flip-in{display:grid;position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.35,.5,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px 16px;border:2.5px solid var(--fc);background:var(--card);display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--fc)}
+.face h3{margin:0;color:var(--fc)}
+.face .tag{font-style:italic;color:var(--ink2)}
+.face .hint{margin-top:auto;font-size:13px;color:var(--ink2)}
+.face .em{font-size:44px;line-height:1.1}
+.face.back{transform:rotateY(180deg);background:var(--fc);color:#fff;font-size:15px}
+.face.back h3{color:#fff}
+
+/* feladatok, üzenetek */
+.tasks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.tasks li{padding:5px 12px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);font-size:15px;transition:all .3s}
+.tasks li:before{content:"○ ";font-weight:900}
+.tasks li.done{background:#d9eed8;border-color:var(--ok)}
+.tasks li.done:before{content:"✔ ";color:var(--ok)}
+.msg{padding:10px 14px;border-radius:12px;background:var(--paper);margin-top:10px;min-height:46px}
+.msg.bad{background:#fbdcd8}
+.msg.good{background:#d9eed8}
+.goal{padding:10px 14px;border-radius:12px;background:#fdf0c9;border-left:5px solid var(--gold);margin:10px 0}
+.lblh{font:800 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:12px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px;font-size:14px}
+
+/* válogató */
+.sorter{display:grid;gap:8px;margin:10px 0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--paper);border:2px solid transparent;border-radius:12px;padding:8px 12px}
+.srow.ok{background:#e4f1e2;border-color:#a9cfa9}
+.srow .sbt{display:flex;gap:6px;flex-wrap:wrap}
+.srow .why{grid-column:1/-1;font-size:15px;color:var(--ink2)}
+.sb{font:inherit;font-weight:750;font-size:14px;border:2px solid var(--line);border-radius:10px;padding:4px 11px;background:#fff;cursor:pointer;color:var(--ink)}
+.sb:hover:not(:disabled){border-color:var(--ink2)}
+.sb.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.sb.wrong{background:#fbdcd8;border-color:var(--bad)}
+.sb:disabled{cursor:default}
+.sb:disabled:not(.right){opacity:.4}
+@media (max-width:640px){.srow{grid-template-columns:minmax(0,1fr)}}
+
+/* sorbarendező */
+.ordpool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.ordlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;counter-reset:o}
+.ordlist li{counter-increment:o;background:#e4f1e2;border-radius:10px;padding:6px 12px 6px 42px;position:relative;animation:pop .35s}
+.ordlist li:before{content:counter(o);position:absolute;left:9px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{position:relative;padding:8px 12px 8px 46px;background:var(--paper);border-radius:12px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--paper);cursor:pointer;border:2px solid transparent;transition:all .25s}
+.check li:hover{border-color:var(--line)}
+.check li .bx{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:900;color:#fff}
+.check li.ck{background:#e4f1e2}
+.check li.ck .bx{background:var(--ok);border-color:var(--ok)}
+.check li.ck .bx:after{content:"✔"}
+
+/* játékkártyák */
+.hand{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;min-height:30px}
+.lblh+.hand{margin-top:14px}
+.hand.kozep{justify-content:center;margin:12px 0 16px}
+.kt{position:relative;width:128px;min-height:190px;border-radius:13px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);padding:4px 5px 5px;font:inherit;text-align:center;display:flex;flex-direction:column;cursor:pointer;transition:transform .16s,box-shadow .16s,opacity .2s;box-shadow:0 3px 0 var(--ink)}
+.kt-h{font:900 9.5px/1.5 var(--cim);letter-spacing:.07em;text-transform:uppercase}
+.kt-b{flex:1;display:flex;flex-direction:column;align-items:center;border-radius:9px;background:var(--cc);color:var(--tc);padding:5px 5px 6px;gap:3px;min-width:0}
+.kt .fe{display:flex;justify-content:space-between;align-items:flex-start;width:100%;min-height:28px}
+.kt .ert{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#fff;color:var(--ink);font:900 18px/1 var(--cim);flex:none}
+.kt .kl{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:64px}
+.kt .kl .ico{width:15px;height:15px;margin-left:-4px}
+.kt .arc{font-size:38px;line-height:1.15;width:58px;height:54px;display:grid;place-items:center;background:rgba(255,255,255,.92);border-radius:50%/52%;color:var(--ink)}
+.kt .nev{font:900 12px/1.15 var(--cim);background:#fff;color:var(--ink);border-radius:5px;padding:4px 5px;width:100%;overflow-wrap:break-word;hyphens:auto;min-height:36px;display:grid;place-items:center}
+.kt .xs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 5px;width:100%;margin-top:auto;min-height:27px}
+.kt .xs b{font:900 15px/1 var(--cim)} .kt .xs small{flex-basis:100%;font-size:10px;line-height:1.15}
+.xb{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);font-size:15px;line-height:1;flex:none;color:var(--ink)}
+.xb.szin{background:#fff} .xb.szin .ico{width:19px;height:19px;vertical-align:0}
+/* a segítőtárs kerete színes, a belseje fehér */
+.kt-s{background:color-mix(in srgb,var(--cc) 55%,#fff)}
+.kt-s .kt-b{background:#fff;color:var(--ink)}
+.kt-s .ert{background:var(--ink);color:#fff;font-size:15px}
+.kt-s .nev{background:var(--cc);color:var(--tc)}
+/* a különös történés fekete */
+.kt-k .kt-b{gap:5px}
+.kt-k .mk{background:#fff;color:var(--ink);border-radius:99px;font:800 9px/1.2 var(--cim);padding:3px 7px;text-transform:uppercase}
+.kt-k .arc{background:none;height:46px} .kt-k .nev{background:none;color:#fff;min-height:0;padding:0} .kt-k .d{font-size:10px;line-height:1.25}
+.kt .pen,.gyk .pen{position:absolute;right:11px;top:58px;font-size:12px;line-height:1.5;width:18px;background:#fff;border-radius:50%} .gyk .pen{top:30px;right:12px}
+.kt:hover:not(:disabled){transform:translateY(-5px);box-shadow:0 8px 0 rgba(27,29,46,.35)}
+.kt.sel{transform:translateY(-8px);outline:4px solid var(--fo);outline-offset:2px}
+.kt:disabled{cursor:default}
+.kt.off{opacity:.5}
+.kt.used{opacity:.35;filter:grayscale(.7)}
+.kt.st{cursor:default}
+.kt.st:hover{transform:none;box-shadow:0 3px 0 var(--ink)}
+.kt.ures,.kt.hat{cursor:default;place-items:center;justify-content:center;font-size:12.5px;color:var(--ink2)}
+.kt.ures{border-style:dashed;box-shadow:none;background:transparent}
+.kt.hat{background:repeating-linear-gradient(45deg,#6a4fa3 0 9px,#7d62b8 9px 18px);color:#fff;font:900 46px var(--cim)}
+.kt.ures:hover,.kt.hat:hover{transform:none;box-shadow:none}
+.kt.hat:hover{box-shadow:0 3px 0 var(--ink)}
+/* nagy lap a boncoláshoz */
+.bonc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.kt.nagy{width:236px;min-height:352px;padding:7px 9px 9px;border-radius:20px}
+.nagy .kt-h{font-size:15px} .nagy .kt-b{padding:10px;gap:9px;border-radius:14px}
+.nagy .ert{width:50px;height:50px;font-size:30px} .nagy .kl{max-width:120px} .nagy .kl .ico{width:28px;height:28px}
+.nagy .arc{font-size:76px;width:112px;height:106px} .nagy .nev{font-size:21px;min-height:52px}
+.nagy .xs b{font-size:25px} .nagy .xs small{font-size:15px} .nagy .xb{width:46px;height:46px;font-size:27px}
+.nagy .mk{font-size:14px;padding:5px 13px} .nagy .d{font-size:15.5px;line-height:1.35}
+.nagy [data-p]{cursor:pointer}
+.nagy [data-p]:hover,.v-tipus [data-p=tipus],.v-ert [data-p=ert],.v-kulcs [data-p=kulcs],.v-nev [data-p=nev],.v-x [data-p=x],.v-mikor [data-p=mikor],.v-hatas [data-p=hatas]{outline:3px solid #d92f7c;outline-offset:3px;border-radius:8px}
+.opt.most{box-shadow:0 0 0 3px rgba(217,47,124,.45)}
+@media (max-width:700px){.bonc{grid-template-columns:minmax(0,1fr);justify-items:center}.bonc>div{width:100%}.bonc>.kt{width:236px}}
+.szp{display:inline-block;border-radius:99px;padding:1px 11px;font-weight:800;font-size:14px;border:2px solid var(--ink)}
+.szp.vil{background:#fff;border-width:3.5px}
+
+/* Gyulák */
+.gyk{position:relative;width:128px;min-height:184px;border-radius:13px;border:2.5px solid var(--ink);background:#f6e24b;padding:7px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;box-shadow:0 3px 0 var(--ink);flex:none}
+.gyk .gt{font:900 9.5px/1.3 var(--cim);letter-spacing:.05em;text-transform:uppercase;background:#fff;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.gyk .gp{background:var(--gc);width:100%;border-radius:8px;display:grid;place-items:center;padding:4px 0;border:1.5px solid var(--ink)}
+.gyk .gp .ico{width:58px;height:58px}
+.gyk .nev{font:900 12px/1.15 var(--cim);min-height:28px;display:grid;place-items:center}
+.gyk .gx{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 5px;margin-top:auto;background:#fff;border-radius:8px;width:100%;padding:4px 2px;border:1.5px solid var(--ink)}
+.gyk .gx span:not(.xb){display:grid;justify-items:center;font-size:13px} .gyk .gx b{font:900 13px/1.3 var(--cim)}
+.gym{display:inline-grid;place-items:center;width:23px;height:31px;border-radius:5px;border:2.5px solid #d8bd1a;outline:1.5px solid var(--ink);font:900 12px/1 var(--cim);color:var(--ink);margin:2px 3px;vertical-align:middle}
+.gysor{display:flex;gap:14px;align-items:center;background:#fff6c9;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;margin:12px 0}
+.gysor .gyk{width:122px;min-height:162px} .gysor .gyk .nev{font-size:11px} .gysor .gyk .gp .ico{width:44px;height:44px}
+.gyl{min-height:46px;padding:4px 0}
+@media (max-width:560px){.gysor{align-items:flex-start;padding:9px;gap:10px;font-size:15px}}
+
+/* asztal */
+.asztal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:12px;margin:12px 0}
+.asztal:has(>:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.jat{border:2.5px solid var(--line);border-radius:16px;background:#fff;padding:9px 10px 11px;transition:border-color .2s,box-shadow .2s;min-width:0}
+.jat.en{background:#f0ebfa;border-color:#b9a6df}
+.jat.ki{opacity:.62}
+.jat.elso{border-color:var(--ok);box-shadow:0 0 0 4px rgba(47,138,74,.25)}
+.jat.pickme{cursor:pointer;border-color:var(--fo);animation:glowb 1.2s infinite}
+.jh{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;min-height:36px;margin-bottom:6px}
+.jh .jn{font:900 16px var(--cim)} .jh small{color:var(--ink2);font-size:12.5px}
+.jh .jl{font-size:17px;letter-spacing:1px} .jh .jl s{opacity:.22;text-decoration:none}
+.jp{margin-left:auto;min-width:38px;text-align:center;background:var(--ink);color:#fff;border-radius:11px;font:900 20px/1.5 var(--cim);padding:0 9px}
+.js{display:flex;gap:9px;align-items:flex-start}
+.js>.kt{flex:none;width:112px;min-height:176px} .js .kt .arc{font-size:32px;height:46px}
+.jsg{display:grid;gap:6px;flex:1;min-width:0;align-content:start}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:700 12.5px/1.2 system-ui,sans-serif;text-align:left;border:2px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--cc) 45%,#fff);color:var(--ink);padding:4px 6px;min-width:0}
+.seg>b{background:var(--ink);color:#fff;border-radius:99px;padding:3px 7px;font:900 13px/1 var(--cim)}
+.seg span{overflow-wrap:anywhere} .seg .xb{width:21px;height:21px;font-size:12px} .seg i{font-style:normal;font-weight:900}
+button.seg{cursor:pointer;border-color:var(--fo);animation:glowb 1.2s infinite}
+.seg.off{opacity:.55;text-decoration:line-through}
+.szamla{list-style:none;margin:2px 0 0;padding:0;font-size:12.5px;line-height:1.25}
+.szamla li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.szamla li b{flex:none;font-variant-numeric:tabular-nums}
+.szamla li.extra span,.szamla li.szin span,.szamla li.gyula span{color:#5a3f96;font-weight:650}
+.szamla li.ossz{border:0;border-top:2px solid var(--ink);font-weight:800;font-size:14px;margin-top:2px}
+.seg0{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.kapcs{display:inline-flex;gap:7px;align-items:center;font-size:15px;cursor:pointer;margin-right:6px}
+.kapcs input{width:18px;height:18px;accent-color:var(--fo)}
+.phs .kr{margin-left:auto;background:none!important;color:var(--ink2)}
+.blog{margin:6px 0 0;padding:0;list-style:none;max-height:210px;overflow:auto;font-size:14.5px}
+.blog li{padding:4px 10px;border-left:4px solid var(--line);margin:4px 0;background:#fff8df;border-radius:0 8px 8px 0}
+.blog li.k{border-left-color:var(--ink)} .blog li.r{border-left-color:var(--fo);font-weight:650}
+.btn.szb{min-width:54px;justify-content:center;font-size:18px}
+.par{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0} .par .lblh{text-align:center}
+.vs{font:900 26px var(--cim);color:var(--piros)}
+/* felülnézeti asztal a húzás irányához */
+.kerek{position:relative;width:min(100%,330px);height:230px;margin:10px auto;border-radius:50%;background:#cfe9e6;border:3px solid var(--ink)}
+.kerek .hely{position:absolute;translate:-50% -50%}
+.h0{left:50%;top:9%} .h1{left:86%;top:50%} .h2{left:50%;top:91%} .h3{left:15%;top:50%}
+.kerek .nyil{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;pointer-events:none}
+.ket{align-items:start;gap:20px} .ket>.card{margin:0;height:100%}
+@media (max-width:560px){
+ .hand{gap:8px} .hand .kt{width:calc(50% - 4px);max-width:150px} .hand .gyk{width:calc(50% - 4px);max-width:150px}
+ .par{gap:8px} .par .kt{width:118px} .tabla{padding:8px;gap:6px} .slot{font-size:12px;padding:3px 1px;overflow-wrap:anywhere}
+}
+
+/* játéktér-elrendezés */
+.tabla{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:#cfe9e6;border-radius:16px;padding:12px;margin:10px 0}
+.slot{font:inherit;font-weight:750;font-size:14px;min-height:92px;border:2.5px dashed #3f6f6b;border-radius:12px;background:rgba(255,255,255,.45);cursor:pointer;color:var(--ink);display:grid;place-items:center;text-align:center;padding:4px;gap:2px}
+.slot b{display:block;font-size:26px;line-height:1.1}
+.slot:hover:not(:disabled){background:#fff}
+.slot.ok{border-style:solid;border-color:var(--ok);background:#e4f1e2;cursor:default}
+
+/* fázissáv */
+.phs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.phs span,.phs button{font:800 13px system-ui,sans-serif;padding:4px 11px;border-radius:999px;background:var(--paper2);color:var(--ink2);border:0}
+.phs button{cursor:pointer;font-size:14px;padding:6px 13px}
+.phs button:hover{background:#e9cd6c}
+.phs .on{background:var(--fo)!important;color:#fff}
+.phasebox{min-height:150px;background:var(--paper);border-radius:14px;padding:12px 16px;border:1.5px dashed var(--line)}
+.phasebox .who2{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 11px;background:#fff;border:1.5px solid var(--line)}
+
+/* táblázat */
+.tw{overflow-x:auto}
+table.tb{border-collapse:separate;border-spacing:0 5px;width:100%}
+table.tb th{text-align:left;font-size:13px;color:var(--ink2);padding:0 10px}
+table.tb td{padding:8px 10px;background:var(--paper);vertical-align:top}
+table.tb td:first-child{border-radius:10px 0 0 10px;font-weight:700}
+table.tb td:last-child{border-radius:0 10px 10px 0}
+@media (max-width:560px){
+ .fazt td{display:block} table.fazt td:first-child{border-radius:10px 10px 0 0;padding-bottom:0} table.fazt td:last-child{border-radius:0 0 10px 10px;padding-top:2px}
+ .fazt tr{display:block;margin-bottom:6px}
+}
+
+/* vizsga */
+.exam-q{font-size:19px;font-weight:700;font-family:var(--cim)}
+.edots{display:flex;gap:5px;margin:6px 0 14px}
+.edots i{width:22px;height:8px;border-radius:9px;background:var(--paper2)}
+.edots i.r{background:var(--ok)} .edots i.w{background:var(--bad)} .edots i.c{background:var(--gold)}
+.rank{font-size:30px;font-family:var(--cim);font-weight:800;text-align:center;margin:10px 0}
+
+/* szótár */
+dialog{border:3px solid var(--ink);border-radius:18px;padding:0;max-width:780px;width:calc(100% - 30px);background:var(--card);color:var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(27,29,46,.6)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--card)}
+.dlg-h h2{margin:0;flex:1}
+.dlg-b{padding:12px 18px 18px;max-height:65vh;overflow:auto}
+.gl{width:100%;border-collapse:collapse;font-size:15px}
+.gl td,.gl th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+input.search{font:inherit;width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;color:var(--ink)}
+
+footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--ink2);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer span{flex:1 1 420px}
+
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes whack{0%{transform:rotate(0)}25%{transform:rotate(-20deg) translateX(-6px)}55%{transform:rotate(13deg)}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.28) rotate(-6deg)}100%{transform:scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-80px) scale(1.15)}}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dx,40px),112vh,0) rotate(var(--rot,540deg))}}
+@keyframes glowb{0%,100%{box-shadow:0 0 0 2px rgba(106,79,163,.9)}50%{box-shadow:0 0 0 7px rgba(106,79,163,.3)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+ <symbol id="i-kulcs" viewBox="0 0 32 32"><path d="M12 14l13 11 1.500 3-4 .5-1-3-2.500.3-.8-2.800-2.500 0-6.500-5.500" fill="#f0a868" stroke="#6b3a14" stroke-width="1.800" stroke-linejoin="round"/><circle cx="10" cy="11" r="7" fill="#f0a868" stroke="#6b3a14" stroke-width="1.800"/><circle cx="8.500" cy="9.500" r="2.300" fill="#fff" stroke="#6b3a14" stroke-width="1.500"/></symbol>
+ <symbol id="i-szin" viewBox="0 0 32 32"><rect x="4" y="7" width="14" height="19" rx="3" transform="rotate(-12 11 16)" fill="#fff" stroke="currentColor" stroke-width="2.200"/><rect x="13" y="6" width="14" height="20" rx="3" transform="rotate(8 20 16)" fill="#fff" stroke="currentColor" stroke-width="2.200"/><rect x="16.500" y="10" width="7.500" height="8" rx="2" transform="rotate(8 20 14)" fill="currentColor"/></symbol>
+ <symbol id="i-gyfej" viewBox="0 0 64 64"><path d="M14 27c-5-9 3-17 12-17 4-4 11-4 14 0 9 0 15 8 11 17-3 7-9 9-10 15l1 14H22l1-14c0-6-6-8-9-15z" fill="#f6e24b" stroke="#1b1d2e" stroke-width="2.600" stroke-linejoin="round"/><text x="32" y="33" text-anchor="middle" font-size="17" font-weight="900" font-family="system-ui,sans-serif" fill="#1b1d2e">Gy</text></symbol>
+ <!-- Tódor, a galamb -->
+ <symbol id="todor" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="113" rx="34" ry="4" fill="#1b1d2e" opacity=".18"/>
+  <path d="M50 98v12M50 110l-8 3M50 110l2 4M50 110l8 2M72 98v12M72 110l-8 3M72 110l2 4M72 110l8 2" stroke="#d9573f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M18 80l-14 12 24 4z" fill="#5d6785" stroke="#1b1d2e" stroke-width="2.600" stroke-linejoin="round"/>
+  <path d="M22 88c-6-24 12-36 30-40 6-2 8-10 9-16h30c2 14 8 24 5 40-4 20-20 30-40 30-16 0-30-4-34-14z" fill="#97a3c4" stroke="#1b1d2e" stroke-width="2.600"/>
+  <path d="M61 42c8 6 22 6 31-1 3 6 5 12 5 18-12 8-32 7-41-1 3-4 4-10 5-16z" fill="#7a5fb0"/><path d="M57 58c10 7 28 8 40 1l.5 6c-13 7-34 6-44-2z" fill="#3fa79f"/>
+  <path d="M26 84c4-16 20-22 34-18 2 14-8 26-24 26-6 0-10-3-10-8z" fill="#6c779a" stroke="#1b1d2e" stroke-width="2.200"/><path d="M34 84c8 1 16-3 20-10M36 90c9 0 18-4 23-12" stroke="#1b1d2e" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+  <circle cx="76" cy="26" r="19" fill="#97a3c4" stroke="#1b1d2e" stroke-width="2.600"/>
+  <path d="M92 24l19 6-18 7c-3-3-3-9-1-13z" fill="#f0a13a" stroke="#1b1d2e" stroke-width="2.200" stroke-linejoin="round"/><path d="M92 31l12 0" stroke="#1b1d2e" stroke-width="1.600"/><ellipse cx="91" cy="23" rx="4.500" ry="3" fill="#fff" stroke="#1b1d2e" stroke-width="1.500"/>
+  <circle cx="79" cy="21" r="7" fill="#fff" stroke="#1b1d2e" stroke-width="2"/><circle cx="81.500" cy="21.500" r="2.800" fill="#1b1d2e"/><path d="M71 13c4-3 10-3 14 1" stroke="#1b1d2e" stroke-width="2.600" fill="none" stroke-linecap="round"/>
+  <path d="M58 45c10 10 26 10 38-2" stroke="#1b1d2e" stroke-width="2" fill="none"/><g transform="translate(70 50) rotate(40) scale(.72)"><path d="M12 14l13 11 1.500 3-4 .5-1-3-2.500.3-.8-2.800-2.500 0-6.500-5.500" fill="#f6cf3a" stroke="#1b1d2e" stroke-width="2.200" stroke-linejoin="round"/><circle cx="10" cy="11" r="7" fill="#f6cf3a" stroke="#1b1d2e" stroke-width="2.200"/><circle cx="9" cy="10" r="2.500" fill="#fff"/></g>
+ </symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#bevezeto"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#todor"/></svg><span>Mindenki Gyula ellen – Gyulatan<small>Játékos szabálytanuló, Tódorral, a galambbal</small></span></a>
+  <div class="hud">
+    <div class="prog" title="Teljesített fejezetek"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0 fejezet</span></div>
+    <div class="kbox" id="kBox" title="Összegyűjtött perecek"><span class="pe" aria-hidden="true">🥨</span><span id="kN">0</span></div>
+    <button class="tbtn" id="glossBtn" title="Fogalomtár">📖 <span>Fogalomtár</span></button>
+  </div>
+  <div class="bub" id="bub" aria-hidden="true" hidden></div>
+</header>
+
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Fejezetek"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<footer>
+  <span>Nem hivatalos, rajongói tanulósegédlet. A Mindenki Gyula ellen kártyajátékot az Eufória Games fejlesztette a Szondi utca világára, a rajzok a Körút Rajztól valók. A szabályok itt saját szavakkal, a játékszabály és a <a href="https://www.korutrajz.hu/mgye" rel="noopener">korutrajz.hu/mgye</a> oldal alapján szerepelnek. Ha egy kártya szövege mást mond, a kártya dönt.</span>
+  <button class="btn sm" id="resetBtn">↺ Haladás törlése</button>
+</footer>
+
+<dialog id="gloss" aria-labelledby="glossTitle">
+  <div class="dlg-h"><h2 id="glossTitle">📖 Fogalomtár</h2><button class="btn sm" id="glossClose">Bezár ✕</button></div>
+  <div class="dlg-b">
+    <input class="search" id="glossSearch" type="search" placeholder="Keresés… (pl. égetés, kulcs)" aria-label="Keresés a fogalomtárban">
+    <table class="gl"><thead><tr><th>Fogalom</th><th>Mit jelent?</th></tr></thead><tbody id="glossBody"></tbody></table>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+/* ===================== Alapok ===================== */
+var KEY='mgye-gyulatan-v1';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* k: perecek; done: teljesített fejezetek; ans: kvízválaszok; tasks: megoldott feladatok; exb: vizsgacsúcsok */
+function fresh(){return {k:0,done:{},ans:{},tasks:{},exb:{}};}
+var st=load();
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}'),f=fresh();return {k:s.k||0,done:s.done||f.done,ans:s.ans||f.ans,tasks:s.tasks||f.tasks,exb:s.exb||f.exb};}catch(e){return fresh();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function rnd(n){return Math.floor(Math.random()*n);}
+function pick(a){return a[rnd(a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rep(n,s){var o='';for(var i=0;i<n;i++)o+=s;return o;}
+/* a vagy az a szó elé (számjegynél a kimondott alak számít: az 1., az 5., de a 10.) */
+function az(s){return (/^([aáeéiíoóöőuúüű5]|1(?!\d))/i.test(String(s).replace(/<[^>]+>/g,''))?'az ':'a ')+s;}
+function nagy(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* ===================== Ikonok ===================== */
+function ico(id,cls){return '<svg class="ico '+(cls||'')+'" aria-hidden="true"><use href="#'+id+'"/></svg>';}
+var PEREC='<span class="pe" aria-hidden="true">🥨</span>';
+var FAKE='<p class="fake">✏️ <b>Részben kitalált lapok.</b> A ✏️ jelű kártyáknak nem minden adata ismert: ezeknél a név csak becenév, a hiányzó érték, a kulcsok és a hatás pedig gyakorláshoz kitalált. A többi lap igazi.</p>';
+
+/* ===================== Jutalmak, effektek ===================== */
+function reward(n,el,task){
+  if(task){ if(st.tasks[task]) return false; st.tasks[task]=1; }
+  st.k+=n; save(); hud(true); floaty('+'+n+' '+PEREC,el); return true;
+}
+function floaty(html,el){
+  var t=el&&el.getBoundingClientRect?el:$('#kBox'), r=t.getBoundingClientRect(), f=document.createElement('div');
+  f.className='floaty'; f.innerHTML=html;
+  f.style.left=(r.left+r.width/2+window.scrollX)+'px'; f.style.top=(r.top+window.scrollY-8)+'px';
+  document.body.appendChild(f); setTimeout(function(){f.remove();},1400);
+}
+function confetti(n){
+  if(RM) return;
+  var box=document.createElement('div'); box.className='confetti';
+  var cols=['#ee7f70','#f3bb2a','#6cbc78','#5cc4be','#8168b0','#1b1d2e'];
+  for(var i=0;i<(n||70);i++){
+    var p=document.createElement('i');
+    p.style.left=(Math.random()*100)+'vw'; p.style.background=cols[i%cols.length];
+    p.style.animationDuration=(1.6+Math.random()*1.7)+'s'; p.style.animationDelay=(Math.random()*.5)+'s';
+    p.style.setProperty('--dx',(Math.random()*180-90)+'px'); p.style.setProperty('--rot',(Math.random()*900-450)+'deg');
+    box.appendChild(p);
+  }
+  document.body.appendChild(box); setTimeout(function(){box.remove();},4000);
+}
+function restart(el,cls){if(!el)return;el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);}
+/* ===================== Tódor ===================== */
+var TIPS=[
+ 'Blöffölni ér. Ha valaki azt mondja, hogy hatosa van, figyeld meg, merre néz közben. Én galamb vagyok, én mindkét oldalra látok.',
+ 'Nézd meg a Gyula alját, mielőtt főhőst választasz! Néha pont a te lapodnak jár a +1.',
+ 'A mínuszos segítőtárs nem rossz lap. Csak nem a te főhősöd mellé való.',
+ 'Döntetlennél a kisebb alapérték nyer. A hármas főhősök ilyenkor kihúzzák magukat.',
+ 'Rossz a kezed? Égess! A kör végén úgyis újra 5 lapra húzol.',
+ 'Petőfi Sándoron öt kulcs van. Párbajra tartogatni luxus. De micsoda luxus!',
+ 'Akinek két egyforma színű Gyulája van, annak ugyanaz a szín kell, vagy egy nemzeti. Erre a körre nagyon figyelj!',
+ 'Ne siess a második lapoddal! Aki utoljára tesz, az pontosan tudja, mennyi kell.',
+ 'Pontszámítás közben hiába jut eszedbe a tökéletes lap. Az a következő köré.',
+ 'Gyula édesapja nem Gyula, hanem főhős. A családfát kérdezd meg valaki mástól, nekem csak madárijesztő rokonaim vannak.',
+ 'Ha mindenki a másikra vár, számoljatok vissza háromtól! Én is így szállok fel.',
+ 'A buborékban lévő arc csak feltétel. Az a lap változik, amelyikre a buborékot rajzolták. A Gyulákon viszont pont fordítva van!',
+ 'Ne sajnálj senkit! A füzet szerint kiszúrni a másikkal kötelező. Én csak a morzsát sajnálom.',
+ 'A segítőtársad máshol is ronthat a dolgodon. Mielőtt lerakod, nézd végig az egész asztalt, kinek a buborékában szerepel!'
+];
+var WRONG=['Hoppá! Ezt most elvitte a szél. Próbáld újra!','Majdnem! (Nem.) Még egy próba?','Tódor félrebillentette a fejét. Ez nála nem jó jel. Próbáld újra!','Ezt inkább égesd el, és húzz helyette másikat!','Mellé! De legalább nagyon magabiztos volt.'];
+function narr(text){
+  return '<div class="narr"><button class="mascot" type="button" title="Kattints Tódorra egy tippért!" aria-label="Tódor, a galamb – kattints egy tippért"><svg viewBox="0 0 120 120"><use href="#todor"/></svg></button>'+
+  '<div class="bubble" aria-live="polite"><b class="who">Tódor:</b> <span class="say">'+text+'</span></div></div>';
+}
+function mountNarr(root){
+  var b=$('.mascot',root); if(!b) return; var k=rnd(TIPS.length);
+  b.addEventListener('click',function(){k=(k+1)%TIPS.length; say(root,TIPS[k]); restart(b,'hop');});
+}
+function kigorgott(b){return b.getBoundingClientRect().bottom<$('.top').offsetHeight;}
+function say(root,html){
+  var s=$('.say',root),b=$('.bubble',root); if(!s) return; s.innerHTML=html; restart(b,'pop');
+  buborek(kigorgott(b)?html:''); /* ha a buborék kigörgött a képből, a fejléc alatt is megjelenik */
+}
+var bubIdo;
+function buborek(html){
+  var t=$('#bub'); clearTimeout(bubIdo); t.hidden=!html; if(!html) return;
+  t.innerHTML='<svg viewBox="0 0 120 120"><use href="#todor"/></svg><div><b class="who">Tódor:</b> '+html+'</div>'; restart(t,'pop');
+  bubIdo=setTimeout(function(){t.hidden=true;},4000+html.length*55);
+}
+addEventListener('scroll',function(){var b=$('.bubble'); if(b&&!$('#bub').hidden&&!kigorgott(b)) buborek('');},{passive:true}); /* visszagörgetve ne legyen belőle kettő */
+
+/* ===================== Stepper ===================== */
+function stepper(key,val){return '<span class="stepper" data-k="'+key+'"><button type="button" data-d="-1" aria-label="kevesebb">−</button><b>'+val+'</b><button type="button" data-d="1" aria-label="több">+</button></span>';}
+function bindSteppers(root,get,set){
+  $$('.stepper',root).forEach(function(s){
+    s.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var k=s.dataset.k; set(k,get(k)+(+b.dataset.d)); $('b',s).textContent=get(k);});
+  });
+}
+
+/* ===================== Fejezetek ===================== */
+var CH=[];
+function add(o){CH.push(o);return o;}
+function byId(id){return CH.filter(function(c){return c.id===id;})[0];}
+/* ===================== A kártyák =====================
+   t: 'f' főhős, 's' segítőtárs, 'k' különös történés · c: szín · v: alapérték vagy módosító érték · key: kulcsok (párbajérték)
+   x: 'szin' (szín hatás) vagy [kinek a jelenlétére, módosítás] · p:1 = ✏️: a lapnak nem minden adatát ismerem, a hiányzót kitaláltam.
+   A ✏️ nélküli lapok a beszkennelt mintán, a szabályfüzetben vagy a korutrajz.hu/mgye oldalon látható, igazi kártyák.
+   A darabszámok és az értékek eloszlása a teljes kártyalistát követi (lásd CLAUDE.md). */
+var SZIN={s:['sárga','#f3bb2a','#1b1d2e'],k:['kék','#5cc4be','#1b1d2e'],l:['lila','#8168b0','#fff'],p:['piros','#ee7f70','#1b1d2e']};
+var K={};
+function F(id,c,v,key,n,e,x,p){K[id]={id:id,t:'f',c:c,v:v,key:key,n:n,e:e,x:x||null,p:p||0};}
+function G(id,c,v,key,n,e,x,p){K[id]={id:id,t:'s',c:c,v:v,key:key,n:n,e:e,x:x||null,p:p||0};}
+function U(id,n,e,mikor,d,p){K[id]={id:id,t:'k',c:null,v:0,key:0,n:n,e:e,mikor:mikor,d:d,x:null,p:p||0};}
+
+/* --- 32 főhős: színenként 3, 3, 4, 4, 5, 5, 6, 6 --- */
+F('mikulas','s',3,2,'Mikulás','🎅',['mediaworks',1]); F('copfos','s',3,1,'Copfos','👧','szin',1); F('kakas','s',4,3,'Kalapos kakas','🐓',null,1); F('zoldfazon','s',4,3,'Zöld fazon','🥦',null,1);
+F('beni','s',5,3,'Beni','👔',['fradista',-1]); F('izmos','s',5,3,'Izmos','💪',['zoldfecskes',-1],1); F('renato','s',6,5,'Renátó, a fantom','👻'); F('s6','s',6,5,'Sárga főhős','👤',null,1);
+F('szobatars','k',3,2,'Gyula édesapjának szobatársa','🕷️',['copfos',1]); F('otletmano','k',3,1,'Ötletmanó','💡','szin',1); F('macskaneni','k',4,3,'Gyöngysoros macska','🎀',null,1); F('soros','k',4,3,'Söröző','🍺',null,1);
+F('elegans','k',5,3,'Elegáns úr','🤵',['marko',-1],1); F('koronas','k',5,3,'Koronás','👑',['ungabungak',-1],1); F('edesapa','k',6,5,'Gyula édesapja','🧔'); F('kardigan','k',6,5,'Kardigános','👓',null,1);
+F('lud','l',3,2,'Nyakkendős lúd','🦢',['kakas',1]); F('mediaworks','l',3,1,'Mr. Mediaworks','📰','szin'); F('sotethaju','l',4,3,'Sötét hajú','👩',null,1); F('cilinderes','l',4,3,'Cilinderes','🍭',null,1);
+F('mellenyes','l',5,3,'Mellényes','🚧',['mokus',-1],1); F('l5','l',5,3,'Lila főhős','👤',['alfonz',-1],1); F('petofi','l',6,5,'Petőfi Sándor','🎩'); F('l6','l',6,5,'Lila főhős','👤',null,1);
+F('mumus','p',3,2,'Károly Mumus','👹',['koronas',1]); F('tollas','p',3,1,'Tollas kalapos','👒','szin',1); F('mogorva','p',4,3,'Mogorva','😠',null,1); F('zoldzakos','p',4,3,'Zöld zakós','🧓',null,1);
+F('zsiraf','p',5,3,'Zsiráfnyakú','🦒',['bajusz',-1],1); F('bogres','p',5,3,'Bögrés','☕',['masztur',-1],1); F('macska','p',6,5,'Nyakkendős macska','🐈'); F('kabatos','p',6,5,'Barna kabátos','☝️',null,1);
+
+/* --- 24 segítőtárs: színenként +2, +2, +1, +1, −1, −2 --- */
+G('ungabungak','k',2,2,'Ungabungák','👯',['alfonz',-1]); G('k2','k',2,2,'Kék segítőtárs','👤',null,1); G('nyugger','k',1,3,'A nyugger, aki a Puzsér Instáját kezeli','👴',['kabatos',1]); G('k1','k',1,3,'Kék segítőtárs','👤',null,1); G('km','k',-1,3,'Kék segítőtárs','👤',null,1); G('fradista','k',-2,4,'Fradista fazon','⚽',['mellenyes',-1]);
+G('zoldfecskes','p',2,2,'Zöld fecskés faszi','🏊',['izmos',-1]); G('p2','p',2,2,'Rózsaszín segítőtárs','👤',null,1); G('mokus','p',1,3,'Táncoló mókus','🐿️',['renato',1]); G('elefant','p',1,3,'Elefántfejű','🐘',null,1); G('pm','p',-1,3,'Rózsaszín segítőtárs','👤',null,1); G('zsolt','p',-2,4,'Zsolt','👕',['kardigan',-1]);
+G('bajusz','l',2,2,'Bajusz úrfi','😎',['edesapa',-1]); G('l2','l',2,2,'Lila segítőtárs','👤',null,1); G('l1a','l',1,3,'Lila segítőtárs','👤',null,1); G('l1b','l',1,3,'Lila segítőtárs','👤',null,1); G('lm','l',-1,3,'Lila segítőtárs','👤',null,1); G('masztur','l',-2,4,'Masztur Bálint','😐',['mikulas',-1]);
+G('marko','s',2,2,'Marko','🧟',['zsolt',-1]); G('s2','s',2,2,'Sárga segítőtárs','👤',null,1); G('s1a','s',1,3,'Sárga segítőtárs','👤',null,1); G('s1b','s',1,3,'Sárga segítőtárs','👤',null,1); G('sm','s',-1,3,'Sárga segítőtárs','👤',null,1); G('alfonz','s',-2,4,'Alfonz','👽',['elefant',-1]);
+
+/* --- különös történések: hat ismert lap és a füzetben név nélkül említett hatástalanító --- */
+var BARMIKOR='A kör során bármikor';
+U('coach','The Gyula Life Coaching Experience','🧘','Főhős lerakása előtt','Átnézed egy játékos kezét, és te döntöd el, melyik főhősét kell kijátszania.');
+U('idokapu','Időkapu','🌀',BARMIKOR,'Visszaveszel egy főhőst a dobópakliból a kezedbe.');
+U('amulett','Amulett','📿',BARMIKOR,'Ha van legalább két azonos színű főhős játékban, csak ők maradnak. A többi színű főhős a segítőtársaival együtt a dobópakliba kerül.');
+U('facebook','Egy kedves, idősebb nő szerinte vicces Facebook-képeket mutogat','📱',BARMIKOR,'A kör azonnal véget ér, győztes nélkül. A Gyula a Gyula-pakli aljára kerül.');
+U('gomb','Varázsgömb','🔮',BARMIKOR,'A kör végén te teríted ki az összes húzandó lapot, és te döntöd el, ki melyiket kapja.');
+U('terv','Tébolyult gonosz terv','🎲',BARMIKOR,'Összekevered az összes lerakott főhőst, és véletlenszerűen újraosztod őket. A többi lap a helyén marad.');
+U('hat','Hatástalanító','🧯',BARMIKOR,'Ráteszed egy segítőtársra, és annak se az értéke, se a hatása nem számít.',1);
+
+/* --- 28 Gyula: 8 piros, 8 fehér, 8 zöld, 4 nemzeti --- */
+var GYSZ={p:['piros','#ee7f70'],f:['fehér','#ffffff'],z:['zöld','#6cbc78'],n:['nemzeti','linear-gradient(135deg,#ee7f70 0 34%,#fff 34% 66%,#6cbc78 66%)']};
+var GY={};
+function H(id,c,n,x,p){GY[id]={id:id,c:c,n:n,x:x,p:p||0};}
+H('p1','p','Kormányszóvivő Gyula',[['macskaneni',1],['tollas',-1]]); H('p2','p','Hétköznapi Gyula',[['zoldzakos',1],['soros',-1]]); H('p3','p','Pizsamás Gyula',[['otletmano',-1]]);
+H('p4','p','Piros Gyula',[['renato',1],['petofi',-1]],1); H('p5','p','Piros Gyula',[['mediaworks',1],['edesapa',-1]],1); H('p6','p','Piros Gyula',[['kakas',1],['macska',-1]],1); H('p7','p','Piros Gyula',[['beni',1],['mellenyes',-1]],1); H('p8','p','Piros Gyula',[['copfos',1],['izmos',-1]],1);
+H('f1','f','Téli Gyula',[['szobatars',1],['bogres',-1]]); H('f2','f','Kanapén rohadó Gyula',[['macska',1],['beni',-1]]); H('f3','f','Kampánymenedzser Gyula',[['lud',1],['elegans',-1]]); H('f4','f','Life Coach Gyula',[['cilinderes',1],['kabatos',-1]]);
+H('f5','f','Fehér Gyula',[['mikulas',1],['renato',-1]],1); H('f6','f','Fehér Gyula',[['zsiraf',1],['kardigan',-1]],1); H('f7','f','Fehér Gyula',[['zoldfazon',1],['l5',-1]],1); H('f8','f','Fehér Gyula',[['otletmano',1],['s6',-1]],1);
+H('z1','z','Radics Gigire rácsodálkozó Gyula',[['mumus',1],['koronas',-1]]); H('z2','z','Aranyos kis szarjankó Gyula',[['mogorva',1],['sotethaju',-1]]);
+H('z3','z','Zöld Gyula',[['petofi',1],['mikulas',-1]],1); H('z4','z','Zöld Gyula',[['edesapa',1],['l6',-1]],1); H('z5','z','Zöld Gyula',[['tollas',1],['macska',-1]],1); H('z6','z','Zöld Gyula',[['soros',1],['zsiraf',-1]],1); H('z7','z','Zöld Gyula',[['izmos',1],['petofi',-1]],1); H('z8','z','Zöld Gyula',[['szobatars',1],['renato',-1]],1);
+H('n1','n','Nemzeti Gyula',[['zsiraf',1],['petofi',-1],['elegans',1]]); H('n2','n','Nemzeti Gyula',[['tollas',1],['macskaneni',-1],['zoldfazon',1]]); H('n3','n','Nemzeti Gyula',[['lud',1],['edesapa',-1],['mumus',1]],1); H('n4','n','Nemzeti Gyula',[['mikulas',1],['macska',-1],['mediaworks',1]],1);
+
+/* ===================== Rajzolók ===================== */
+function kar(id){return K[id];}
+function elo(n){return n>0?'+'+n:n<0?'−'+(-n):'0';}
+function szinNev(c){return c.t==='s'&&c.c==='p'?'rózsaszín':SZIN[c.c][0];}
+function tipus(c){return c.t==='f'?'főhős':c.t==='s'?'segítőtárs':'különös történés';}
+function kulcsok(n){return rep(n,ico('i-kulcs'));}
+function buborekH(id){var c=kar(id);return '<span class="xb" style="background:'+SZIN[c.c][1]+'">'+c.e+'</span>';}
+function xTxt(c){return !c.x?'':c.x==='szin'?'Szín hatás: +1, ha van mellette azonos színű segítőtárs':'Extra hatás: '+elo(c.x[1])+', ha '+kar(c.x[0]).n+' játékban van';}
+/* a lap teljes leírása: súgószöveg és képernyőolvasó */
+function leir(c){return c.n+' ('+(c.t==='k'?'különös történés':szinNev(c)+' '+tipus(c))+')'+(c.t==='f'?', alapérték '+c.v:c.t==='s'?', módosító érték '+elo(c.v):'')+(c.key?', '+c.key+' kulcs':'')+(c.x?'. '+xTxt(c):'')+(c.d?'. '+c.mikor+': '+c.d:'')+(c.p?'. ✏️ Részben kitalált gyakorlókártya':'');}
+function cardH(c,attr,cls,tag){
+  tag=tag||'button'; var sz=c.t==='k'?['','#2c2b33','#fff']:SZIN[c.c],x=c.x;
+  var h='<'+tag+(tag==='button'?' type="button"':' role="img"')+' class="kt kt-'+c.t+' '+(cls||'')+'" style="--cc:'+sz[1]+';--tc:'+sz[2]+'" title="'+leir(c)+'" aria-label="'+leir(c)+'" '+(attr||'')+'><span class="kt-h" data-p="tipus">'+tipus(c)+'</span><span class="kt-b">';
+  if(c.t==='k') h+='<span class="mk" data-p="mikor">'+c.mikor+'</span><span class="arc">'+c.e+'</span><span class="nev" data-p="nev">'+c.n+'</span><span class="d" data-p="hatas">'+c.d+'</span>';
+  else h+='<span class="fe"><span class="ert" data-p="ert">'+(c.t==='s'?elo(c.v):c.v)+'</span><span class="kl" data-p="kulcs">'+kulcsok(c.key)+'</span></span><span class="arc">'+c.e+'</span><span class="nev" data-p="nev">'+c.n+'</span>'+
+    '<span class="xs" data-p="x">'+(!x?'':x==='szin'?'<span class="xb szin" style="color:'+sz[1]+'">'+ico('i-szin')+'</span><b>+1</b><small>azonos színű segítőtársért</small>':buborekH(x[0])+'<b>'+elo(x[1])+'</b><small>'+kar(x[0]).n+'</small>')+'</span>';
+  return h+'</span>'+(c.p?'<span class="pen">✏️</span>':'')+'</'+tag+'>';
+}
+/* egy lerakott segítőtárs kis alakban */
+function segH(s,attr,tag){
+  var c=kar(s.id),sz=SZIN[c.c]; tag=tag||'span';
+  return '<'+tag+(tag==='button'?' type="button"':'')+' class="seg'+(s.off?' off':'')+'" style="--cc:'+sz[1]+';--tc:'+sz[2]+'" title="'+leir(c)+'" '+(attr||'')+'><b>'+elo(c.v)+'</b>'+c.e+' <span>'+c.n+'</span>'+(c.x&&c.x!=='szin'?buborekH(c.x[0])+'<i>'+elo(c.x[1])+'</i>':'')+(s.off?' 🧯':'')+(c.p?' ✏️':'')+'</'+tag+'>';
+}
+function gyLeir(g){return g.n+', '+GYSZ[g.c][0]+'. '+g.x.map(function(x){return kar(x[0]).n+': '+elo(x[1]);}).join(', ')+(g.p?'. ✏️ Részben kitalált gyakorlókártya':'');}
+function gyH(id,cls){
+  var g=GY[id];
+  return '<div class="gyk '+(cls||'')+'" style="--gc:'+GYSZ[g.c][1]+'" role="img" title="'+gyLeir(g)+'" aria-label="'+gyLeir(g)+'"><span class="gt">'+GYSZ[g.c][0]+' Gyula</span><span class="gp">'+ico('i-gyfej')+'</span><span class="nev">'+g.n+'</span><span class="gx">'+g.x.map(function(x){return '<span>'+buborekH(x[0])+'<b>'+elo(x[1])+'</b></span>';}).join('')+'</span>'+(g.p?'<span class="pen">✏️</span>':'')+'</div>';
+}
+/* a Gyula hatása szavakkal */
+function gyT(id){return GY[id].x.map(function(x){return kar(x[0]).e+' <b>'+kar(x[0]).n+'</b>: '+elo(x[1]);}).join(' · ');}
+/* megszerzett Gyula kicsiben; a betű a színtévesztőknek segít */
+function gyM(c){return '<span class="gym" style="background:'+GYSZ[c][1]+'" title="'+GYSZ[c][0]+' Gyula">'+c.toUpperCase()+'</span>';}
+/* ===================== Válogató =====================
+   cats: ['Igen','Nem'], rows: [szöveg, helyes index, magyarázat] */
+function sorterH(id,cats,rows){
+  return '<div class="sorter" id="'+id+'">'+rows.map(function(r,i){return '<div class="srow" data-i="'+i+'"><div>'+r[0]+'</div><div class="sbt">'+cats.map(function(c,j){return '<button type="button" class="sb" data-j="'+j+'">'+c+'</button>';}).join('')+'</div><div class="why" hidden></div></div>';}).join('')+'</div>';
+}
+function sorterM(root,id,rows,task,n,done){
+  var box=$('#'+id,root),left=rows.length,miss=0;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.sb'); if(!b||b.disabled) return;
+    var r=b.closest('.srow'),q=rows[+r.dataset.i],w=$('.why',r);
+    if(+b.dataset.j===q[1]){
+      b.classList.add('right'); r.classList.add('ok'); $$('.sb',r).forEach(function(x){x.disabled=true;}); w.hidden=false; w.innerHTML='✅ '+q[2]; left--;
+      if(!left){ if(reward(n||2,b,task)) confetti(40); say(root,done||(miss?'Megvan mind! A melléfogásokból tanul az ember. Meg a galamb.':'Hibátlan sorozat! Meghajolok. Illetve ez a rendes járásom.')); }
+    } else { miss++; b.disabled=true; restart(b,'wrong'); w.hidden=false; w.innerHTML='🙈 Ez most nem talált. Gondold át még egyszer!'; }
+  });
+}
+
+/* ===================== Sorbarendező ===================== */
+function orderH(id){return '<div id="'+id+'"><div class="ordpool"></div><ol class="ordlist"></ol><div class="msg">Kattints arra, ami elsőként történik!</div></div>';}
+function orderM(root,id,items,task,n,done,elso){
+  var box=$('#'+id,root),k=0,pool=$('.ordpool',box),msg=$('.msg',box);
+  pool.innerHTML=shuffle(items.map(function(_,i){return i;})).map(function(i){return '<button type="button" class="btn sm" data-i="'+i+'">'+items[i][0]+'</button>';}).join('');
+  pool.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; var i=+b.dataset.i;
+    if(i===k){ $('.ordlist',box).insertAdjacentHTML('beforeend','<li><b>'+items[i][0]+'</b> – '+items[i][1]+'</li>'); b.remove(); k++;
+      msg.className='msg good'; msg.innerHTML=k<items.length?'Így van! Mi jön ezután?':'🎉 '+(done||'Megvan a teljes sorrend!');
+      if(k===items.length&&reward(n||2,msg,task)) confetti(40);
+    } else { restart(b,'shake'); msg.className='msg bad'; msg.innerHTML='Még nem ez következik. '+(k?'Az utolsó helyes lépés ez volt: <b>'+items[k-1][0]+'</b>.':elso||'Gondolj arra, hogy minden kör egy új Gyulával kezdődik.'); }
+  });
+}
+
+/* ===================== Fordítható kártyák ===================== */
+function flipsH(l){return '<div class="flips">'+l.map(function(x){return '<button type="button" class="flip" style="--fc:'+x.c+'" aria-label="'+x.n+' – fordítsd meg"><div class="flip-in"><div class="face front">'+x.i+'<h3>'+x.n+'</h3><div class="tag">'+x.t+'</div><div class="hint">↻ kattints, és megfordul</div></div><div class="face back"><h3>'+x.n+'</h3><div>'+x.b+'</div></div></div></button>';}).join('')+'</div>';}
+function flipsM(root,task){
+  $$('.flip',root).forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on'); f.dataset.seen='1';
+    if($$('.flip',root).every(function(x){return x.dataset.seen;})) reward(1,f,task);});});
+}
+
+/* ===================== Kipipálható lista ===================== */
+function checkH(l){return '<ul class="check">'+l.map(function(x){return '<li tabindex="0" role="checkbox" aria-checked="false"><span class="bx"></span><span>'+x+'</span></li>';}).join('')+'</ul>';}
+function checkM(root,task,txt){
+  $$('.check',root).forEach(function(u){
+    function t(li){var on=li.classList.toggle('ck'); li.setAttribute('aria-checked',on); if($$('li',u).every(function(x){return x.classList.contains('ck');})&&reward(1,li,task)) say(root,txt);}
+    u.addEventListener('click',function(e){var li=e.target.closest('li'); if(li) t(li);});
+    u.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();var li=e.target.closest('li'); if(li) t(li);}});
+  });
+}
+function taskH(id,l){return '<ul class="tasks" id="'+id+'">'+l.map(function(x){return '<li data-t="'+x[0]+'" class="'+(st.tasks[id+':'+x[0]]?'done':'')+'">'+x[1]+'</li>';}).join('')+'</ul>';}
+function taskOk(root,id,t){var li=$('#'+id+' li[data-t="'+t+'"]',root); if(li&&!li.classList.contains('done')){li.classList.add('done');restart(li,'pop');} return reward(1,li,id+':'+t);}
+
+/* ===================== Szabálymotor =====================
+   Felület nélküli függvények, a „motor-…” próbák közvetlenül hívják őket.
+   Egy asztal (T): {gy: Gyula-azonosító vagy null, pl:[{n:név, hero: lap vagy null, h:[{id, off}]}]}
+   A próbaparti állapota (S) is ilyen asztal, csak több adattal. */
+
+/* --- pontszámítás --- */
+function jatekban(T,id){return T.pl.some(function(p){return p.hero===id||p.h.some(function(s){return s.id===id&&!s.off;});});}
+/* egy játékos főhősének pontszáma tételesen: {n: végső pontszám, l: [[szöveg, érték, fajta]]} */
+function pont(T,i){
+  var p=T.pl[i],l=[],n=0; if(!p.hero) return null;
+  var c=kar(p.hero);
+  l.push(['Alapérték',c.v,'alap']);
+  p.h.forEach(function(s){
+    var k=kar(s.id);
+    if(s.off){l.push([k.n+' (hatástalanítva)',0,'segit']);return;}
+    l.push([k.n+' módosító értéke',k.v,'segit']);
+    if(k.x&&jatekban(T,k.x[0])) l.push(['Extra hatás '+k.n+' lapján, mert '+kar(k.x[0]).n+' játékban van',k.x[1],'extra']);
+  });
+  if(c.x==='szin'){if(p.h.some(function(s){return !s.off&&kar(s.id).c===c.c;})) l.push(['Szín hatás: van mellette azonos színű segítőtárs',1,'szin']);}
+  else if(c.x&&jatekban(T,c.x[0])) l.push(['Extra hatás '+c.n+' lapján, mert '+kar(c.x[0]).n+' játékban van',c.x[1],'extra']);
+  if(T.gy) GY[T.gy].x.forEach(function(x){if(x[0]===p.hero) l.push(['Gyula-hatás: a Gyula alján '+c.n+' látható',x[1],'gyula']);});
+  l.forEach(function(x){n+=x[1];});
+  return {n:n,l:l};
+}
+/* ki nyeri a kört? {max, elso:[a legmagasabb pontszámúak], gy: a győztes vagy null, dont: döntetlen volt-e, parbaj:[a párbajozók]} */
+function eredmeny(T){
+  var a=[],max=-99;
+  T.pl.forEach(function(p,i){var r=pont(T,i); if(!r) return; if(r.n>max){max=r.n;a=[i];} else if(r.n===max) a.push(i);});
+  if(!a.length) return {max:null,elso:[],gy:null,dont:false,parbaj:null};
+  if(a.length===1) return {max:max,elso:a,gy:a[0],dont:false,parbaj:null};
+  var v=function(i){return kar(T.pl[i].hero).v;},m=Math.min.apply(0,a.map(v)),b=a.filter(function(i){return v(i)===m;});
+  return {max:max,elso:a,gy:b.length===1?b[0]:null,dont:true,parbaj:b.length>1?b:null};
+}
+/* a párbaj győztese; lap: {játékos: lap vagy null}. null = ez is döntetlen */
+function parbajGy(lap){
+  var a=[],m=-1;
+  Object.keys(lap).forEach(function(i){var k=lap[i]?kar(lap[i]).key:0; if(k>m){m=k;a=[+i];} else if(k===m) a.push(+i);});
+  return a.length===1?a[0]:null;
+}
+/* megvan-e a 3 azonos vagy 3 különböző színű Gyula? l: ['p','f','z','n', …] */
+function nyertE(l){
+  var n={p:0,f:0,z:0,n:0}; l.forEach(function(c){n[c]++;});
+  if(l.length<3) return false;
+  return n.n>0||n.p>2||n.f>2||n.z>2||(n.p>0&&n.f>0&&n.z>0); /* 1 nemzeti mellé bármelyik 2 másik elég */
+}
+
+/* --- a próbaparti --- */
+function teljesPakli(){var l=[];Object.keys(K).forEach(function(id){var c=K[id]; l.push(id); if(c.t==='k'){l.push(id); if(id==='hat') l.push(id,id);}});return l;} /* a 16 különös történés: 6 ismert kétszer, a hatástalanító négyszer */
+function ujParti(nevek){
+  var S={gyd:shuffle(Object.keys(GY)),gy:null,draw:shuffle(teljesPakli()),disc:[],kor:0,kever:0,naplo:[],over:null,utolso:0,
+    pl:nevek.map(function(n){return {n:n,hand:[],hero:null,h:[],gyk:[],left:2,out:false,front:[]};})};
+  S.pl.forEach(function(p){while(p.hand.length<5) p.hand.push(huz(S));});
+  return S;
+}
+function huz(S){ /* ha elfogy a húzópakli, a dobópakliból lesz új: ezt a füzet nem írja, de így szokás */
+  if(!S.draw.length){S.draw=shuffle(S.disc);S.disc=[];S.kever++;}
+  return S.draw.pop();
+}
+function irj(S,t,c){S.naplo.push([t,c||'']);}
+function vanHos(p){return p.hand.some(function(id){return kar(id).t==='f';});}
+function hoseg(l){return l.filter(function(id){return kar(id).t==='f';});}
+function ujKor(S){
+  S.kor++; S.gy=S.gyd.shift(); S.ph='hos'; S.kenyszer={}; S.gomb=null; S.gyoztes=null; S.ered=null; S.par=null; S.pass=0; S.naplo=[];
+  S.pl.forEach(function(p){p.left=2;p.out=false;});
+}
+/* nincs főhős a kézben: 3 lap el, 3 új */
+function csere(S,i,idx){
+  var p=S.pl[i]; idx.slice().sort(function(a,b){return b-a;}).forEach(function(k){S.disc.push(p.hand.splice(k,1)[0]);});
+  for(var q=0;q<3;q++) p.hand.push(huz(S));
+}
+function lerak(S,i,k){S.pl[i].hero=S.pl[i].hand.splice(k,1)[0];}
+/* mely színekre játszható ki az amulett? */
+function amSzin(T){var n={};T.pl.forEach(function(p){if(p.hero){var c=kar(p.hero).c;n[c]=(n[c]||0)+1;}});return Object.keys(n).filter(function(c){return n[c]>1;});}
+function amulett(S,szin){
+  S.pl.forEach(function(p){if(p.hero&&kar(p.hero).c!==szin){(S.disc||[]).push(p.hero);p.h.forEach(function(s){(S.disc||[]).push(s.id);});p.hero=null;p.h=[];p.out=true;}});
+}
+function vegeKorNelkul(S,i){S.gyd.push(S.gy);S.gy=null;S.ph='vege';S.gyoztes=null;S.utolso=i;}
+/* egy lap kijátszása vagy elégetése. act: {a:'segit',k,t} · {a:'eget',k} · {a:'kul',k, …a hatás adatai} */
+function vegrehajt(S,i,act){
+  var p=S.pl[i],id=p.hand.splice(act.k,1)[0],c=kar(id);
+  if(S.ph==='harc') p.left--;
+  if(act.a==='eget'){S.disc.push(id);irj(S,'🔥 <b>'+p.n+'</b> eléget egy lapot: '+c.n+'.');return;}
+  if(act.a==='segit'){S.pl[act.t].h.push({id:id});irj(S,c.e+' <b>'+p.n+'</b> → '+(act.t===i?'a saját főhőse mellé':S.pl[act.t].n+' főhőse mellé')+': '+c.n+' ('+elo(c.v)+').');return;}
+  p.front.push(id); irj(S,c.e+' <b>'+p.n+'</b> különös történést játszik ki: <b>'+c.n+'</b>.','k');
+  if(id==='coach'){S.kenyszer[act.t]=act.h;irj(S,'🧘 '+(act.t===0?'<b>A te kezedet</b> nézte át, és':S.pl[act.t].n+' kezét nézte át, és')+' ő döntött a főhősről.','k');}
+  if(id==='idokapu'){var d=S.disc.indexOf(act.h);if(d>=0){S.disc.splice(d,1);p.hand.push(act.h);irj(S,'🌀 Visszakerült a kezébe a dobópakliból: '+kar(act.h).n+'.','k');}}
+  if(id==='amulett'){amulett(S,act.c);irj(S,'📿 Csak a <b>'+SZIN[act.c][0]+'</b> főhősök maradtak játékban.','k');}
+  if(id==='hat'){S.pl[act.t].h[act.j].off=1;irj(S,'🧯 '+kar(S.pl[act.t].h[act.j].id).n+' nem számít többé ebben a körben.','k');}
+  if(id==='terv'){var ki=[],l;S.pl.forEach(function(q,j){if(q.hero)ki.push(j);});l=shuffle(ki.map(function(j){return S.pl[j].hero;}));ki.forEach(function(j,z){S.pl[j].hero=l[z];});irj(S,'🎲 Új főhősök: '+ki.map(function(j){return S.pl[j].n+' – '+kar(S.pl[j].hero).n;}).join(', ')+'.','k');}
+  if(id==='gomb') S.gomb=i;
+  if(id==='facebook'){irj(S,'📱 A körnek azonnal vége, a Gyula a pakli aljára kerül.','k');vegeKorNelkul(S,i);}
+}
+function lezar(S,gy){ /* a Gyula sorsa */
+  S.gyoztes=gy; S.ph='vege';
+  if(gy===null){S.gyd.push(S.gy);irj(S,'🤝 Senki sem győzte le a Gyulát, ezért a Gyula-pakli aljára kerül.','r');}
+  else{S.pl[gy].gyk.push(GY[S.gy].c);S.utolso=gy;irj(S,'🏆 <b>'+S.pl[gy].n+'</b> legyőzte a Gyulát!','r');if(nyertE(S.pl[gy].gyk))S.over=gy;}
+  S.gyv=S.gy; S.gy=null;
+}
+function pontoz(S){
+  var e=S.ered=eredmeny(S);
+  if(e.parbaj){S.ph='parbaj';S.par={v:e.parbaj,lap:{}};}
+  else lezar(S,e.gy);
+}
+function parbajVege(S){
+  var g=parbajGy(S.par.lap);
+  S.par.v.forEach(function(i){var id=S.par.lap[i];if(id)S.disc.push(id);irj(S,'🗝️ <b>'+S.pl[i].n+'</b> párbajlapja: '+(id?kar(id).n+', '+kar(id).key+' kulcs':'nincs lapja, 0 pont')+'.');});
+  lezar(S,g);
+}
+/* a húzás sorrendje: a győztes kezdi, utána az óramutató járásával ellentétesen (az ülésrend sorszámai az óramutató szerint nőnek) */
+function huzSor(S){var n=S.pl.length,l=[];for(var i=0;i<n;i++)l.push((S.utolso-i+n)%n);return l;}
+function takarit(S){S.pl.forEach(function(p){if(p.hero)S.disc.push(p.hero);p.h.forEach(function(s){S.disc.push(s.id);});S.disc=S.disc.concat(p.front);p.hero=null;p.h=[];p.front=[];});}
+function potol(S){huzSor(S).forEach(function(i){while(S.pl[i].hand.length<5)S.pl[i].hand.push(huz(S));});}
+
+/* --- a gépi szomszédok --- */
+function masol(T){return {gy:T.gy,pl:T.pl.map(function(p){return {n:p.n,hero:p.hero,h:p.h.map(function(s){return {id:s.id,off:s.off};})};})};}
+function esely(T,i){var e=eredmeny(T);return e.gy===i?1:e.parbaj&&e.parbaj.indexOf(i)>=0?.45:0;}
+function ertekem(id){var c=kar(id);return c.t==='f'?c.v:c.t==='s'?(Math.abs(c.v)===2?6:2):4;} /* mennyire sajnálja elégetni */
+function legrosszabb(p,n){return p.hand.map(function(id,k){return [ertekem(id),k];}).sort(function(a,b){return a[0]-b[0];}).slice(0,n).map(function(x){return x[1];});}
+function botHos(S,i){
+  var p=S.pl[i],l=[];
+  p.hand.forEach(function(id,k){var c=kar(id);if(c.t!=='f')return;var v=c.v;GY[S.gy].x.forEach(function(x){if(x[0]===id)v+=x[1];});if(c.x==='szin'&&p.hand.some(function(q){return kar(q).t==='s'&&kar(q).c===c.c&&kar(q).v>0;}))v+=1;l.push([v+Math.random()*.5,k]);});
+  if(S.kenyszer[i]) return p.hand.indexOf(S.kenyszer[i]);
+  l.sort(function(a,b){return b[0]-a[0];});
+  return (Math.random()<.7?l[0]:pick(l))[1];
+}
+function botCoach(S,i){ /* a főhősök lerakása előtt */
+  var k=S.pl[i].hand.indexOf('coach'); if(k<0||Math.random()<.4) return null;
+  var l=S.pl.map(function(_,j){return j;}).filter(function(j){return j!==i&&!S.kenyszer[j]&&vanHos(S.pl[j]);}); if(!l.length) return null;
+  var t=pick(l),h=hoseg(S.pl[t].hand).sort(function(a,b){return kar(a).v-kar(b).v;})[0];
+  return {a:'kul',k:k,t:t,h:h};
+}
+function botLep(S,i){
+  var p=S.pl[i],e=eredmeny(S),u0=p.out?0:esely(S,i),l=[],T;
+  if(p.left<1||!p.hand.length||u0===1) return null;
+  function segitok(f){p.hand.forEach(function(id,k){if(kar(id).t==='s')S.pl.forEach(function(q,t){if(q.hero)f(k,t,id);});});}
+  function tesz(B,t,id){var x=masol(B);x.pl[t].h.push({id:id});return x;}
+  if(!p.out){
+    segitok(function(k,t,id){var u=esely(tesz(S,t,id),i);if(u>u0)l.push([u,Math.abs(kar(id).v)+Math.random(),{a:'segit',k:k,t:t}]);});
+    l.sort(function(a,b){return b[0]-a[0]||a[1]-b[1];});
+    if(l.length&&l[0][0]===1) return l[0][2];
+    if(p.left>1){var par=null;segitok(function(k,t,id){if(par)return;T=tesz(S,t,id);segitok(function(k2,t2,id2){if(!par&&k2!==k&&esely(tesz(T,t2,id2),i)===1)par={a:'segit',k:k,t:t};});});if(par)return par;}
+    if(l.length) return l[0][2];
+  }
+  var veszely=e.gy!==null&&e.gy!==i&&nyertE(S.pl[e.gy].gyk.concat(GY[S.gy].c)),k;
+  if((k=p.hand.indexOf('hat'))>=0){var jo=null;S.pl.forEach(function(q,t){q.h.forEach(function(s,j){if(s.off||jo)return;T=masol(S);T.pl[t].h[j].off=1;if(p.out?veszely&&eredmeny(T).gy!==e.gy:esely(T,i)>u0)jo={a:'kul',k:k,t:t,j:j};});});if(jo)return jo;}
+  if((k=p.hand.indexOf('amulett'))>=0){var sz=amSzin(S).filter(function(c){T=masol(S);amulett(T,c);return !p.out&&esely(T,i)>u0;})[0];if(sz)return {a:'kul',k:k,c:sz};}
+  if((k=p.hand.indexOf('facebook'))>=0&&(veszely||rnd(5)===0)) return {a:'kul',k:k};
+  if(veszely){var ront=null;segitok(function(k,t,id){if(!ront&&eredmeny(tesz(S,t,id)).gy!==e.gy)ront={a:'segit',k:k,t:t};});if(ront)return ront;}
+  if((k=p.hand.indexOf('terv'))>=0&&!p.out&&rnd(2)) return {a:'kul',k:k};
+  if((k=p.hand.indexOf('gomb'))>=0&&S.gomb===null&&rnd(3)===0) return {a:'kul',k:k};
+  if((k=p.hand.indexOf('idokapu'))>=0&&rnd(3)===0){var h=hoseg(S.disc).sort(function(a,b){return kar(b).v-kar(a).v;})[0];if(h&&kar(h).v>4)return {a:'kul',k:k,h:h};}
+  if(rnd(10)<4){k=legrosszabb(p,1)[0];if(ertekem(p.hand[k])<=3)return {a:'eget',k:k};}
+  return null;
+}
+function botParbaj(S,i){var h=S.pl[i].hand,b=null;h.forEach(function(id){if(b===null||kar(id).key>kar(b).key)b=id;});if(b&&Math.random()<.2)b=pick(h);if(b)h.splice(h.indexOf(b),1);return b;}
+/* ===================== Az asztal rajza ===================== */
+/* tételes számla egy főhősről */
+function szamlaH(T,i){
+  var r=pont(T,i); if(!r) return '';
+  return '<ul class="szamla">'+r.l.map(function(x){return '<li class="'+x[2]+'"><span>'+x[0]+'</span><b>'+(x[2]==='alap'?x[1]:elo(x[1]))+'</b></li>';}).join('')+'<li class="ossz"><span>Végső pontszám</span><b>'+r.n+'</b></li></ul>';
+}
+/* egy játékos helye. o: {cel: célpontként választható, seg: a segítőtársak választhatók, pont: látszik-e a pontszám, szamla, titok: a főhős képpel lefelé, extra: szöveg a fejlécbe, elso} */
+function helyH(T,i,o){
+  var p=T.pl[i],r=pont(T,i);
+  return '<div class="jat'+(i===0?' en':'')+(p.out?' ki':'')+(o.elso?' elso':'')+(o.cel?' pickme':'')+'"'+(o.cel?' data-t="'+i+'"':'')+'><div class="jh"><span class="jn">'+p.n+'</span>'+(o.extra||'')+(o.pont&&r?'<span class="jp" title="Pontszám most">'+r.n+'</span>':'')+'</div><div class="js">'+
+    (o.titok?'<div class="kt hat" role="img" aria-label="Képpel lefelé fordított lap"><span>?</span></div>':p.hero?cardH(kar(p.hero),'','st','div'):'<div class="kt ures"><span>'+(p.out?'Az amulett miatt kiesett':'Még nincs főhős')+'</span></div>')+
+    '<div class="jsg">'+p.h.map(function(s,j){return segH(s,o.seg&&!s.off?'data-t="'+i+'" data-j="'+j+'"':'',o.seg&&!s.off?'button':'span');}).join('')+(o.cel?'<button type="button" class="btn sm primary" data-t="'+i+'">⬅ Ide teszem</button>':'')+(o.szamla?szamlaH(T,i):'')+'</div></div></div>';
+}
+function gyulaSor(id){return '<div class="gysor">'+gyH(id)+'<div><b>Ezt a Gyulát kell legyőzni.</b><br>'+gyT(id)+'</div></div>';}
+/* az eredmény szavakkal */
+function eredmenyT(T,e){
+  var n=function(i){return i===0?'te':T.pl[i].n;},v=function(i){return kar(T.pl[i].hero).v;};
+  if(!e.dont) return (e.gy===0?'A te főhősödnek':T.pl[e.gy].n+' főhősének')+' van a legtöbb pontja: '+e.max+'.';
+  return 'Döntetlen '+e.max+' ponttal: '+e.elso.map(function(i){return n(i)+' (alapérték '+v(i)+')';}).join(', ')+'. '+(e.gy!==null?'A <b>kisebb alapérték</b> nyer, vagyis '+(e.gy===0?'<b>te</b>':'<b>'+T.pl[e.gy].n+'</b>')+'.':'Az alapérték is egyforma, ezért <b>párbaj</b> következik.');
+}
+
+/* ===================== Fejtörők =====================
+   l: [{t: cím, s: szöveg, gy, pl:[[név, főhős, [segítőtársak]], …], hand:[…], max, ok: magyarázat}], a 0. játékos vagy te */
+function fejtoroH(id){return '<div class="fejt" id="'+id+'"></div>';}
+function fejtoroT(x){return {gy:x.gy||null,pl:x.pl.map(function(p){return {n:p[0],hero:p[1],h:(p[2]||[]).map(function(s){return {id:s};})};})};}
+function fejtoroM(root,id,l,task,done){
+  var box=$('#'+id,root),q=0,S;
+  function uj(){var x=l[q];S=fejtoroT(x);S.hand=x.hand.slice();S.used={};S.n=0;S.sel=null;S.veg=null;draw(x.max===1?'Egyetlen lapot tehetsz le. Kattints rá, aztán arra a főhősre, amelyik mellé szánod!':'Legfeljebb két lapot tehetsz le. Kattints az elsőre, aztán arra a főhősre, amelyik mellé szánod!','');}
+  function draw(m,c){
+    var x=l[q],e=eredmeny(S);
+    box.innerHTML='<div class="seg0">'+l.map(function(y,i){return '<button type="button" class="btn sm mis'+(i===q?' on':'')+'" data-q="'+i+'">'+(st.tasks[task+':'+i]?'✔ ':'')+(i+1)+'. '+y.t+'</button>';}).join('')+'</div><div class="goal">🎯 '+x.s+'</div>'+(S.gy?gyulaSor(S.gy):'')+
+      '<div class="asztal">'+S.pl.map(function(_,i){return helyH(S,i,{cel:S.sel!==null,pont:S.veg,szamla:S.veg,elso:S.veg&&e.gy===i});}).join('')+'</div>'+
+      '<h4 class="lblh">A kezedben ('+S.n+' / '+x.max+' lap lerakva)</h4><div class="hand">'+S.hand.map(function(id,i){return cardH(kar(id),'data-k="'+i+'"'+(S.used[i]||S.veg?' disabled':''),(S.used[i]?'used':'')+(S.sel===i?' sel':''));}).join('')+'</div>'+
+      '<div class="msg '+c+'" aria-live="polite">'+m+'</div><div class="row" style="margin-top:10px">'+(S.veg?'':'<button type="button" class="btn sm primary ve"'+(S.n?'':' disabled')+'>🧮 Jöhet a pontszámítás!</button>')+'<button type="button" class="btn sm re">↺ Újrakezdés</button></div>';
+  }
+  function vege(){
+    var x=l[q],e=eredmeny(S),jo=e.gy===0; S.veg=true; S.sel=null;
+    draw(eredmenyT(S,e)+' '+(jo?'🎉 '+x.ok:'A Gyulát most más vitte el. Nézd meg a tételeket, és kezdd újra!'),jo?'good':'bad');
+    if(jo&&reward(2,$('.msg',box),task+':'+q)){confetti(40);draw($('.msg',box).innerHTML,'good');if(l.every(function(_,i){return st.tasks[task+':'+i];})&&done)say(root,done);}
+  }
+  box.addEventListener('click',function(ev){
+    var t=ev.target,b;
+    if((b=t.closest('.mis'))){q=+b.dataset.q;uj();return;}
+    if(t.closest('.re')){uj();return;}
+    if((b=t.closest('.ve'))&&!b.disabled){vege();return;}
+    if((b=t.closest('.kt[data-k]'))&&!b.disabled){
+      if(S.n>=l[q].max){draw('Elfogyott a lehetőséged. Jöhet a pontszámítás!','bad');return;}
+      var c=kar(S.hand[+b.dataset.k]);
+      if(c.t!=='s'){draw('Ez most nem segítőtárs. Válassz olyan lapot, amelyet egy főhős mellé tehetsz!','bad');return;}
+      S.sel=+b.dataset.k;draw('Melyik főhős mellé kerüljön '+c.n+'?','');return;}
+    if((b=t.closest('[data-t]'))&&S.sel!==null){
+      var i=+b.dataset.t,id=S.hand[S.sel];S.pl[i].h.push({id:id});S.used[S.sel]=1;S.sel=null;S.n++;
+      if(S.n>=l[q].max) vege(); else draw(kar(id).n+' a helyén van. Lerakhatsz még egy lapot, vagy jöhet a pontszámítás.','');
+    }
+  });
+  uj();
+}
+
+/* ===================== Próbaparti ===================== */
+var PF=[['kor','Nyerj meg egy kört!'],['minusz','Tegyél mínuszos segítőtársat egy ellenfél mellé!'],['eget','Égess el egy lapot!'],['kul','Játssz ki egy különös történést!'],['parti','Nyerd meg a partit!']];
+var DUMA=['„Nekem csak egy vacak hármasom van.”','„Hatos. Komolyan. Eskü.”','„Én ezt a kört el is engedem.”','„Akkora főhőst tettem le, hogy sajnállak titeket.”','„Rám ne pazaroljatok mínuszost, úgysem én nyerek!”','„A szomszédom blöfföl, én sosem.”'];
+function partiH(id){return '<div class="parti" id="'+id+'"></div>';}
+function partiM(root,id){
+  var box=$('#'+id,root),S,sel=null,mod=null,cs={},pontok=true,msg='',mc='';
+  function uzen(m,c){msg=m;mc=c||'';}
+  function uj(){S=ujParti(['Te','Ica néni','Ödön']);kor();}
+  function kor(){
+    ujKor(S);sel=null;mod=null;cs={};
+    [1,2].forEach(function(i){var z=0;while(!vanHos(S.pl[i])&&z++<30){csere(S,i,legrosszabb(S.pl[i],3));irj(S,'🔄 <b>'+S.pl[i].n+'</b> kezében nem volt főhős: 3 lapot cserélt.');}});
+    [1,2].forEach(function(i){var a=botCoach(S,i);if(a)vegrehajt(S,i,a);});
+    var b=pick([1,2]);irj(S,'🗣️ <b>'+S.pl[b].n+':</b> '+pick(DUMA)+' <i>(Vagy igaz, vagy nem.)</i>');
+    hosUzen();draw();
+  }
+  function hosUzen(){
+    if(!vanHos(S.pl[0])) uzen('Nincs főhős a kezedben! Jelölj ki <b>3 lapot</b>, dobd el őket, és húzz helyettük 3 újat.','bad');
+    else if(S.kenyszer[0]) uzen('🧘 Valaki kijátszotta rád a The Gyula Life Coaching Experience lapot, ezért most csak ezt a főhőst teheted le: <b>'+kar(S.kenyszer[0]).n+'</b>.','bad');
+    else uzen('Válaszd ki titokban a főhősödet! Nézd meg előtte, kinek ad pontot a Gyula.');
+  }
+  function felfed(k){
+    lerak(S,0,k);[1,2].forEach(function(i){lerak(S,i,botHos(S,i));});
+    S.ph='harc';S.sor=rnd(3);irj(S,'🃏 Egyszerre felfordítjátok a főhősöket: '+S.pl.map(function(p){return p.n+' – '+kar(p.hero).n+' ('+kar(p.hero).v+')';}).join(', ')+'.','r');
+    uzen('Indul a harc! Legfeljebb 2 lapot játszhatsz ki vagy égethetsz el.');tovabb();
+  }
+  /* körbekérdezünk, amíg mindenki egymás után ki nem hagyja */
+  function tovabb(){
+    var z=0;
+    while(S.ph==='harc'&&z++<200){
+      if(S.pass>=3){irj(S,'⏳ Senki sem tesz több lapot. Három… kettő… egy… Jöhet a pontszámítás!','r');vegsoPont();break;}
+      if(S.sor===0){if(S.pl[0].left>0&&S.pl[0].hand.length)break;S.pass++;}
+      else{var a=botLep(S,S.sor);if(a){vegrehajt(S,S.sor,a);S.pass=0;}else S.pass++;}
+      S.sor=(S.sor+1)%3;
+    }
+    if(S.ph==='vege'&&!S.ered) uzen('📱 A kör győztes nélkül ért véget. A Gyula a Gyula-pakli aljára került.','bad');
+    draw();
+  }
+  function vegsoPont(){
+    S.veg=masol(S); S.veg.gy=S.gy; pontoz(S); /* a táblán a párbaj után is a pontszámításkori állás látszik */
+    if(S.ph==='parbaj'){
+      if(S.par.v.indexOf(0)<0){S.par.v.forEach(function(i){S.par.lap[i]=botParbaj(S,i);});parbajVege(S);eredm();}
+      else if(!S.pl[0].hand.length){S.par.v.forEach(function(i){S.par.lap[i]=i?botParbaj(S,i):null;});parbajVege(S);eredm();}
+      else uzen('🗝️ '+eredmenyT(S,S.ered)+' Válassz egy lapot a kezedből: a <b>kulcsok száma</b> dönt!');
+    } else eredm();
+  }
+  function eredm(){
+    var par=!!S.par;
+    uzen((par?(S.gyoztes===null?'🤝 A párbaj is döntetlen lett, ezért senki sem viszi el a Gyulát.':'🗝️ A párbajt <b>'+(S.gyoztes===0?'te':S.pl[S.gyoztes].n)+'</b> '+(S.gyoztes===0?'nyerted':'nyerte')+' meg.'):eredmenyT(S.veg,S.ered))+(S.gyoztes===0?' 🎉 Tiéd a Gyula!':''),S.gyoztes===0?'good':'');
+    if(S.gyoztes===0) taskOk(root,'pf','kor');
+    if(S.over!==null){S.ph='over';if(S.over===0){taskOk(root,'pf','parti');confetti(110);say(root,'Megvan a három Gyula! Büszke vagyok rád. Kérek egy perecet.');}}
+  }
+  function kovetkezo(){
+    takarit(S);S.veg=null;S.gyv=null;
+    if(S.gomb!==null){ /* Varázsgömb: kiterített lapok */
+      var h=S.pl.map(function(p){return Math.max(0,5-p.hand.length);}),n=h[0]+h[1]+h[2];S.kit=[];for(var i=0;i<n;i++)S.kit.push(huz(S));
+      if(S.gomb===0){S.ph='gomb';S.kell=h;uzen('🔮 Te osztod szét a lapokat! Kattints arra a '+h[0]+' lapra, amelyet <b>magadnak</b> szánsz.');if(!h[0])gombUzen();draw();return;}
+      var g=S.gomb;S.kit.sort(function(a,b){return ertekem(b)-ertekem(a);});[g].concat([0,1,2].filter(function(i){return i!==g;})).forEach(function(i){for(var q=0;q<h[i];q++)S.pl[i].hand.push(S.kit.shift());});
+    } else potol(S);
+    kor();
+  }
+  function gombKi(){for(var i=0;i<3;i++)if(S.pl[i].hand.length<5)return i;return null;}
+  function gombUzen(){var i=gombKi();if(i!==null)uzen('🔮 Most '+(i?'<b>'+S.pl[i].n+'</b> lapjai':'a saját lapjaid')+' jönnek: még '+(5-S.pl[i].hand.length)+' lap.');}
+  function fej(i){
+    var p=S.pl[i];
+    return '<span class="jgy">'+(p.gyk.map(gyM).join('')||'<small>nincs még Gyulája</small>')+'</span>'+(S.ph==='harc'?'<span class="jl" title="Ennyi lapot játszhat még ki">'+rep(p.left,'🂠')+rep(2-p.left,'<s>🂠</s>')+'</span>':'')+(i?'<small>'+p.hand.length+' lap a kezében</small>':'');
+  }
+  function gombok(){
+    var o='',p=S.pl[0],c=sel!==null?kar(p.hand[sel]):null;
+    if(S.ph==='hos'){
+      if(!vanHos(p)) o+='<button type="button" class="btn sm primary" data-a="csere"'+(Object.keys(cs).length===3?'':' disabled')+'>🔄 Eldobom a 3 kijelöltet, és húzok 3-at</button>';
+      else if(c&&c.t==='f') o+='<button type="button" class="btn sm primary" data-a="lerak">Őt teszem le, és felfordítjuk!</button>';
+      if(c&&(c.id==='coach'||c.id==='idokapu')&&!mod) o+='<button type="button" class="btn sm primary" data-a="kul">Kijátszom</button>';
+    }
+    if(S.ph==='harc'){
+      if(c){
+        if(c.t==='k'&&!mod) o+='<button type="button" class="btn sm primary" data-a="kul"'+(lehet(c.id)?' disabled':'')+'>Kijátszom</button>';
+        o+='<button type="button" class="btn sm" data-a="eget">🔥 Elégetem</button><button type="button" class="btn sm" data-a="megse">Mégse</button>';
+      } else o+='<button type="button" class="btn sm" data-a="passz">✋ Most nem teszek lapot</button>';
+    }
+    if(S.ph==='vege') o+='<button type="button" class="btn sm primary" data-a="tovabb">Kör vége: '+(S.gomb!==null?'jön a Varázsgömb':'húzzunk 5 lapra')+' →</button>';
+    if(S.ph==='over') o+='<button type="button" class="btn primary" data-a="uj">Új parti</button>';
+    return o;
+  }
+  /* miért nem játszható ki most ez a különös történés? ('' = kijátszható) */
+  function lehet(id){
+    if(id==='coach') return 'Ezt csak a főhősök lerakása előtt játszhatod ki. Most legfeljebb elégetheted.';
+    if(id==='amulett'&&!amSzin(S).length) return 'Nincs két azonos színű főhős játékban, ezért az amulettet most nem tudod kijátszani.';
+    if(id==='idokapu'&&!hoseg(S.disc).length) return 'Nincs főhős a dobópakliban.';
+    if(id==='hat'&&!S.pl.some(function(p){return p.h.some(function(s){return !s.off;});})) return 'Nincs segítőtárs az asztalon, amelyre rátehetnéd.';
+    return '';
+  }
+  function valaszto(){
+    if(mod==='coachT') return '<div class="opts">'+[1,2].map(function(i){return '<button type="button" class="opt" data-ct="'+i+'">'+S.pl[i].n+' kezét nézem át</button>';}).join('')+'</div>';
+    if(mod&&mod.coach) return '<h4 class="lblh">'+S.pl[mod.coach].n+' keze – melyik főhősét kell kijátszania?</h4><div class="hand">'+S.pl[mod.coach].hand.map(function(id){return cardH(kar(id),'data-ch="'+id+'"'+(kar(id).t==='f'?'':' disabled'),kar(id).t==='f'?'':'off');}).join('')+'</div>';
+    if(mod==='idokapu') return '<h4 class="lblh">Főhősök a dobópakliban – melyiket veszed vissza?</h4><div class="hand">'+hoseg(S.disc).map(function(id){return cardH(kar(id),'data-ih="'+id+'"');}).join('')+'</div>';
+    if(mod==='amulett') return '<div class="opts">'+amSzin(S).map(function(c){return '<button type="button" class="opt" data-am="'+c+'">Maradjanak a <b>'+SZIN[c][0]+'</b> főhősök</button>';}).join('')+'</div>';
+    return '';
+  }
+  function draw(){
+    var p=S.pl[0],vegT=S.veg&&(S.ph==='vege'||S.ph==='over'||S.ph==='parbaj')?S.veg:null,T=vegT||S,c=sel!==null?kar(p.hand[sel]):null;
+    var cel=S.ph==='harc'&&c&&c.t==='s',seg=S.ph==='harc'&&mod==='hat',dobas=S.ph==='hos'&&!vanHos(p);
+    var ered=[S.ph==='hos'?1:S.ph==='harc'?2:3];
+    box.innerHTML='<div class="phs">'+['1. Gyula felfedése','2. Főhősök','3. Harc','4. Pontszámítás'].map(function(x,i){return '<span class="'+(i===ered[0]?'on':'')+'">'+x+'</span>';}).join('')+'<span class="kr">'+S.kor+'. kör</span></div>'+
+      (S.gy||S.gyv?gyulaSor(S.gy||S.gyv):'')+
+      (S.ph==='gomb'?'<h4 class="lblh">🔮 A kiterített lapok</h4><div class="hand">'+S.kit.map(function(id,i){return cardH(kar(id),'data-gk="'+i+'"');}).join('')+'</div>':
+      '<div class="asztal">'+S.pl.map(function(_,i){var q=T.pl[i];q.out=S.pl[i].out;return helyH(T,i,{cel:cel&&!!q.hero,seg:seg,titok:S.ph==='hos'&&i>0,pont:S.ph!=='hos'&&(pontok||vegT),szamla:!!vegT,elso:vegT?S.gyoztes===i:false,extra:fej(i)});}).join('')+'</div>')+
+      '<div class="msg '+mc+'" aria-live="polite">'+msg+'</div>'+valaszto()+'<div class="row" style="margin-top:10px">'+gombok()+'</div>'+
+      (S.ph==='over'?'':'<h4 class="lblh">A kezed</h4><div class="hand">'+p.hand.map(function(id,i){
+        var k=kar(id),jo=S.ph==='harc'||S.ph==='parbaj'||dobas||(S.ph==='hos'&&(k.t==='f'?!S.kenyszer[0]||S.kenyszer[0]===id:(id==='coach'||id==='idokapu')));
+        return cardH(k,'data-k="'+i+'"'+(jo?'':' disabled'),(sel===i||cs[i]?'sel':jo?'':'off'));}).join('')+'</div>')+
+      '<div class="row"><label class="kapcs"><input type="checkbox" data-a="pontok"'+(pontok?' checked':'')+'> Harc közben is mutasd a pontszámokat</label><button type="button" class="btn sm" data-a="re">↺ Újrakezdés</button></div>'+
+      '<h4 class="lblh">Mi történt ebben a körben?</h4><ul class="blog">'+S.naplo.map(function(x){return '<li class="'+x[1]+'">'+x[0]+'</li>';}).join('')+'</ul>';
+    var bl=$('.blog',box);bl.scrollTop=bl.scrollHeight;
+  }
+  function lep(act){
+    var c=kar(S.pl[0].hand[act.k]),harc=S.ph==='harc';
+    if(act.a==='segit'&&c.v<0&&act.t!==0) taskOk(root,'pf','minusz');
+    if(act.a==='eget') taskOk(root,'pf','eget');
+    if(act.a==='kul') taskOk(root,'pf','kul');
+    vegrehajt(S,0,act);sel=null;mod=null;cs={};
+    if(harc&&S.ph==='harc'){uzen(S.pl[0].left?'Még 1 lapod van ebben a körben. Megvárhatod, mit lépnek a többiek.':'Mindkét lapodat felhasználtad, innentől csak nézheted a többieket.');S.pass=0;S.sor=1;tovabb();}
+    else if(harc) tovabb(); else {hosUzen();draw();}
+  }
+  box.addEventListener('click',function(ev){
+    var t=ev.target,b,a=(b=t.closest('[data-a]'))&&!b.disabled?b.dataset.a:'',p=S.pl[0];
+    if(a==='pontok'){pontok=b.checked;draw();return;}
+    if(a==='re'||a==='uj'){uj();return;}
+    if(a==='csere'){csere(S,0,Object.keys(cs).map(Number));cs={};hosUzen();if(vanHos(p))uzen('Van főhősöd! Válaszd ki, kit teszel le titokban.','good');draw();return;}
+    if(a==='lerak'){var k=sel;sel=null;felfed(k);return;}
+    if(a==='megse'){sel=null;mod=null;uzen('Válassz lapot, vagy várd meg a többieket!');draw();return;}
+    if(a==='passz'){S.pass++;S.sor=1;uzen('Kivártál. Ha közben valaki lapot tesz le, még reagálhatsz.');tovabb();return;}
+    if(a==='eget'){lep({a:'eget',k:sel});return;}
+    if(a==='tovabb'){kovetkezo();return;}
+    if(a==='kul'){var id=p.hand[sel];
+      if(id==='coach'){mod='coachT';uzen('🧘 Kinek a kezét nézed át?');draw();}
+      else if(id==='idokapu'){if(lehet(id)){uzen(lehet(id),'bad');draw();return;}mod='idokapu';uzen('🌀 Válassz egy főhőst!');draw();}
+      else if(id==='amulett'){var sz=amSzin(S);if(sz.length===1)lep({a:'kul',k:sel,c:sz[0]});else{mod='amulett';uzen('📿 Több színből is van legalább két főhős. Te döntöd el, melyik szín marad!');draw();}}
+      else if(id==='hat'){mod='hat';uzen('🧯 Kattints arra a segítőtársra, amelyiket hatástalanítani szeretnéd!');draw();}
+      else lep({a:'kul',k:sel});
+      return;}
+    if((b=t.closest('[data-ct]'))){mod={coach:+b.dataset.ct};if(!vanHos(S.pl[mod.coach])){mod=null;}uzen('🧘 Most belelátsz a kezébe. Válaszd ki, melyik főhősét kell letennie!');draw();return;}
+    if((b=t.closest('[data-ch]'))&&!b.disabled){lep({a:'kul',k:sel,t:mod.coach,h:b.dataset.ch});return;}
+    if((b=t.closest('[data-ih]'))){lep({a:'kul',k:sel,h:b.dataset.ih});return;}
+    if((b=t.closest('[data-am]'))){lep({a:'kul',k:sel,c:b.dataset.am});return;}
+    if((b=t.closest('[data-gk]'))){var g=gombKi();S.pl[g].hand.push(S.kit.splice(+b.dataset.gk,1)[0]);
+      if(gombKi()===null){kor();return;}
+      if(gombKi()===2||(gombKi()===1&&S.pl[2].hand.length>4)){S.pl[gombKi()].hand=S.pl[gombKi()].hand.concat(S.kit);S.kit=[];kor();irj(S,'🔮 A maradék lapok magától értetődően az utolsó játékosé lettek.');draw();return;}
+      gombUzen();draw();return;}
+    if((b=t.closest('.seg[data-j]'))&&mod==='hat'){lep({a:'kul',k:sel,t:+b.dataset.t,j:+b.dataset.j});return;}
+    if((b=t.closest('.kt[data-k]'))&&!b.disabled){
+      var i=+b.dataset.k,c=kar(p.hand[i]);
+      if(S.ph==='parbaj'){S.par.v.forEach(function(j){S.par.lap[j]=j?botParbaj(S,j):p.hand.splice(i,1)[0];});parbajVege(S);eredm();draw();return;}
+      if(S.ph==='hos'&&!vanHos(p)){if(cs[i])delete cs[i];else if(Object.keys(cs).length<3)cs[i]=1;if(p.hand[i]==='idokapu')sel=cs[i]?i:null;uzen('Kijelölve: '+Object.keys(cs).length+' / 3 lap.');draw();return;}
+      mod=null;sel=sel===i?null:i;
+      if(sel===null) uzen(S.ph==='hos'?'Válaszd ki titokban a főhősödet!':'Válassz lapot, vagy várd meg a többieket!');
+      else if(S.ph==='hos') uzen(c.t==='f'?'<b>'+c.n+'</b> legyen a főhősöd? Alapértéke '+c.v+'.':c.d);
+      else if(c.t==='s') uzen('Melyik főhős mellé kerüljön <b>'+c.n+'</b> ('+elo(c.v)+')? El is égetheted.');
+      else if(c.t==='f') uzen('Főhőst a harcban nem tehetsz le, de <b>elégetheted</b>, és a kör végén új lapot húzol helyette.');
+      else uzen(c.d+(lehet(c.id)?' <b>'+lehet(c.id)+'</b>':''),lehet(c.id)?'bad':'');
+      draw();return;
+    }
+    if((b=t.closest('[data-t]'))&&sel!==null&&kar(p.hand[sel]).t==='s') lep({a:'segit',k:sel,t:+b.dataset.t});
+  });
+  uj();
+}
+
+/* ---------- 1. Bevezető ---------- */
+var MELYIK=[
+ ['Téli Gyula',0,'Ami Gyula, azt le kell győzni. A Gyula-pakliban mind a 28 lap ilyen.'],
+ ['Gyula édesapja',1,'Ő nem Gyula, hanem főhős! Kék színű, és 6 az alapértéke.'],
+ ['Nemzeti Gyula',0,'A Gyula-pakliba való. Négy van belőle, és bármelyik színnek megfelel.'],
+ ['Petőfi Sándor',1,'Lila főhős, 6-os alapértékkel.'],
+ ['The Gyula Life Coaching Experience',1,'Hiába van benne Gyula neve, ez egy különös történés. A húzópakliból kerül a kezedbe.'],
+ ['Táncoló mókus',1,'Rózsaszín segítőtárs. Senki sem tudja, miért táncol.']
+];
+add({id:'bevezeto',group:'alap',no:1,icon:'🎭',title:'Üdv a Gyulatanon!',
+ say:'Szervusztok! Tódor vagyok, galamb. A párkányról mindenkinek belelátok a lapjaiba, úgyhogy rengeteg partit néztem végig. Beszélni nem szoktam róluk, de a szabályt szívesen elmagyarázom. <i>(Ha rám kattintasz, mondok egy tippet.)</i>',
+ body:function(){return ''+
+ '<div class="card"><h2>Miről szól a játék?</h2>'+
+ '<p>A <b>Mindenki Gyula ellen</b> blöffölős kártyajáték. Minden körben felbukkan egy Gyula, és mindenki le akarja győzni. A legtöbb pontot elérő főhős viszi el, de közben a többiek segítőtársakkal és különös történésekkel keresztbe tesznek neked. Te is nekik.</p>'+
+ '<div class="grid2"><div class="mini"><h3>🏆 Így nyersz meg egy kört</h3><p>Leteszel egy <b>főhőst</b>, és eléred, hogy a kör végén neki legyen a <b>legmagasabb végső pontszáma</b>. Ekkor magad elé teszed a legyőzött Gyulát.</p></div>'+
+ '<div class="mini"><h3>👑 Így nyered meg a játékot</h3><p>Elsőként gyűjtesz össze <b>3 azonos</b> vagy <b>3 különböző színű</b> Gyulát.</p></div></div>'+
+ '<div class="tip red"><b>A játék szelleme:</b> blöffölni ér, kiszúrni a másikkal kötelező, sajnálni pedig nem érdemes senkit. Ha te nem nyersz, legalább ne nyerjen más sem!</div></div>'+
+ '<div class="card"><h2>🂠 Két pakli, 100 lap</h2><div class="grid2">'+
+ '<div class="mini"><h3>'+ico('i-gyfej')+' Gyula-pakli: 28 lap</h3><p>8 piros, 8 fehér, 8 zöld és 4 nemzeti Gyula. Ezekért folyik a harc.</p></div>'+
+ '<div class="mini"><h3>🖐️ Húzópakli: 72 lap</h3><p>32 főhős, 24 segítőtárs és 16 különös történés. Ezek kerülnek a kezedbe.</p></div></div>'+
+ '<p style="margin-top:14px">A nevek néha becsapnak. Melyik pakliba valók ezek a lapok?</p>'+sorterH('melyik',['Gyula-pakli','Húzópakli'],MELYIK)+'</div>'+
+ '<div class="tip blue"><b>Hogyan használd ezt az oldalt?</b> Haladj sorban a fejezeteken. Mindegyik végén egy <b>Gyulapróba</b> vár. Az elsőre eltalált válaszokért és a megoldott feladatokért <b>perecet</b> kapsz '+PEREC+'. Semmire sem jó, de Tódor örül neki. A haladásod ebben a böngészőben megmarad.</div>';},
+ mount:function(root){sorterM(root,'melyik',MELYIK,'melyik',2,'Megvan! Jegyezd meg: ha Gyula az illető, a Gyula-pakliba való. Ha csak a rokona vagy a terapeutája, akkor a húzópakliba.');},
+ quiz:[
+  {q:'Ki viszi el a kör végén a Gyulát?',o:['Aki a legtöbb lapot játszotta ki','Akinek a főhőse a legmagasabb végső pontszámot érte el','Aki elsőként tette le a főhősét'],a:1,e:'Csak a végső pontszám számít. Hogy azt hány lapból hoztad össze, mindegy.'},
+  {q:'Azt állítod, hogy hatos főhőst tettél le, pedig csak hármas. Szabad ilyet?',o:['Igen, blöffölni ér','Nem, a lapok értékéről igazat kell mondani'],a:0,e:'A blöff a játék része. Az más kérdés, hogy elhiszik-e.'},
+  {q:'Hány lapból áll a húzópakli?',o:['28','72','100'],a:1,e:'72 lap: 32 főhős, 24 segítőtárs és 16 különös történés. A 28 lapos pakli a Gyuláké.'},
+  {q:'Hány Gyula kell a győzelemhez?',o:['3, megfelelő színekben','3, bármilyen színben','5'],a:0,e:'Három azonos vagy három különböző színű Gyula kell. Két piros és egy fehér például nem elég.'}
+ ]});
+
+/* ---------- 2. A húzópakli lapjai ---------- */
+var BONC={
+ f:{n:'Főhős',id:'beni',p:{tipus:['Laptípus','A lap tetején látod, hogy ez <b>főhős</b>. Minden körben pontosan egyet teszel le. Összesen 32 van belőlük.'],ert:['Alapérték','A főhős pontértéke, a kártya két sarkában is ott van. 3 és 6 között lehet. Döntetlennél is ezt nézzük, méghozzá minden módosítás nélkül.'],kulcs:['Párbajérték','A kulcsok száma. <b>Csak párbajban</b> számít, a pontszámhoz semmi köze. Beninek 3 kulcsa van.'],nev:['Név','Más lapok a neve és az arca alapján hivatkoznak rá. Beni például a Kanapén rohadó Gyula alján is feltűnik.'],x:['Extra hatás','Ha a buborékban látható lap játékban van, <b>ennek a lapnak</b> az értéke módosul. Itt: ha Fradista fazon bárhol az asztalon van, Beni 1 ponttal kevesebbet ér.']}},
+ s:{n:'Segítőtárs',id:'mokus',p:{tipus:['Laptípus','<b>Segítőtárs</b>: a harcban teheted le, bármelyik főhős mellé. Összesen 24 van belőlük.'],ert:['Módosító érték','Ennyivel változik annak a főhősnek a pontszáma, amelyik mellé leteszed. Lehet +2, +1, −1 vagy −2.'],kulcs:['Párbajérték','A segítőtársakon is vannak kulcsok. A mókuson három, ezért párbajban ugyanannyit ér, mint Beni.'],nev:['Név és szín','A segítőtársnak is van színe. A <b>rózsaszín</b> segítőtárs a <b>piros</b> főhős párja.'],x:['Extra hatás','Ha Renátó, a fantom játékban van, a mókus értéke 1-gyel nő: +1 helyett összesen +2-t ad.']}},
+ k:{n:'Különös történés',id:'amulett',p:{tipus:['Laptípus','<b>Különös történés</b>: felforgatja a kört. Összesen 16 van belőlük.'],mikor:['Mikor játszható ki?','Mindig olvasd el a felső sávot! A legtöbb ilyen lap a kör során bármikor jó, de van, amelyik csak a főhősök lerakása előtt.'],nev:['Név','A füzet külön is magyaráz néhány ilyen lapot. A 9. fejezetben te is megismered őket.'],hatas:['A lap egyedi hatása','Mindig azt tedd, amit a kártya szövege mond. Kulcs nincs a lapon, ezért párbajban 0 pontot ér.']}}
+};
+add({id:'lapok',group:'alap',no:2,icon:'🃏',title:'A húzópakli lapjai',
+ say:'Háromféle lap jöhet a kezedbe. Az egyik harcol, a másik segít, a harmadik pedig teljesen felborítja az egészet. Olyan ez, mint egy lakógyűlés.',
+ body:function(){return ''+
+ '<div class="card"><h2>Háromféle kártya</h2><div class="grid3">'+
+ '<div class="mini"><h3>🦸 Főhős <small>32 lap</small></h3><p>Ő harcol helyetted. Körönként egyet teszel le.</p></div>'+
+ '<div class="mini"><h3>🤝 Segítőtárs <small>24 lap</small></h3><p>Egy főhős mellé teszed. Növeli vagy csökkenti a pontszámát.</p></div>'+
+ '<div class="mini"><h3>🌪️ Különös történés <small>16 lap</small></h3><p>Egyedi hatása van, amelyet a kártya szövege ír le.</p></div></div></div>'+
+ '<div class="card"><h2>🔬 Kártyaboncolás</h2><p>Kattints a kártya részeire, vagy a mellette lévő gombokra, és kiderül, mi mit jelent! Nézd meg mind a három lapot.</p>'+taskH('bonc',[['f','Főhős'],['s','Segítőtárs'],['k','Különös történés']])+'<div id="boncJ"></div></div>'+
+ '<div class="card"><h2>🎨 Színek és értékek</h2><p>Főhősből és segítőtársból is négy szín van, és minden színben <b>ugyanazok az értékek</b> szerepelnek:</p>'+
+ '<div class="tw"><table class="tb"><thead><tr><th>Lap</th><th>Színek</th><th>Értékek egy színben</th></tr></thead><tbody>'+
+ '<tr><td>🦸 Főhős</td><td>'+['s','k','l','p'].map(function(c){return '<span class="szp" style="background:'+SZIN[c][1]+';color:'+SZIN[c][2]+'">'+SZIN[c][0]+'</span>';}).join(' ')+'</td><td><b>3, 3, 4, 4, 5, 5, 6, 6</b></td></tr>'+
+ '<tr><td>🤝 Segítőtárs</td><td>'+['s','k','l','p'].map(function(c){return '<span class="szp vil" style="border-color:'+SZIN[c][1]+'">'+(c==='p'?'rózsaszín':SZIN[c][0])+'</span>';}).join(' ')+'</td><td><b>+2, +2, +1, +1, −1, −2</b></td></tr></tbody></table></div>'+
+ '<div class="tip"><b>Ebből már lehet számolni.</b> Minden alapértékből 8 főhős van a pakliban. A 24 segítőtársból 16 ad pontot, és csak 8 vesz el.</div></div>';},
+ mount:function(root){
+  var box=$('#boncJ',root),t='f',sel=null,seen={f:{},s:{},k:{}};
+  function draw(){
+   var B=BONC[t],k=Object.keys(B.p);
+   box.innerHTML='<div class="seg0">'+Object.keys(BONC).map(function(x){return '<button type="button" class="btn sm'+(x===t?' on':'')+'" data-b="'+x+'">'+BONC[x].n+'</button>';}).join('')+'</div><div class="bonc">'+cardH(kar(B.id),'','nagy st'+(sel?' v-'+sel:''),'div')+
+    '<div><div class="opts">'+k.map(function(x){return '<button type="button" class="opt'+(seen[t][x]?' right':'')+(sel===x?' most':'')+'" data-r="'+x+'">'+B.p[x][0]+'</button>';}).join('')+'</div><div class="msg" aria-live="polite">'+(sel?'<b>'+B.p[sel][0]+'.</b> '+B.p[sel][1]:'Kattints valamelyik részre!')+'</div></div></div>';
+  }
+  box.addEventListener('click',function(e){
+   var b=e.target.closest('[data-b]'); if(b){t=b.dataset.b;sel=null;draw();return;}
+   var r=e.target.closest('[data-r]'),p=e.target.closest('[data-p]'),x=r?r.dataset.r:p?p.dataset.p:null;
+   if(!x||!BONC[t].p[x]) return; sel=x;seen[t][x]=1;draw();
+   if(Object.keys(BONC[t].p).every(function(k){return seen[t][k];})) taskOk(root,'bonc',t);
+  });
+  draw();
+ },
+ quiz:[
+  {q:'Mit mutatnak a kulcsok a kártya jobb felső sarkában?',o:['Mennyi pontot ér a lap a harcban','A párbajértéket','Hány lapot húzhatsz'],a:1,e:'A kulcsok csak párbajban számítanak. A harc pontszámába nem kell beleszámolni őket.'},
+  {q:'Beni buborékjában Fradista fazon látható, mellette −1. Kinek változik az értéke, ha mindketten játékban vannak?',o:['Beninek','Fradista fazonnak','Mindkettőjüknek'],a:0,e:'Mindig annak a lapnak az értéke módosul, amelyiken a buborék szerepel. A buborékban lévő arc csak a feltétel.'},
+  {q:'Melyik segítőtárs számít a piros főhőssel azonos színűnek?',o:['A sárga','A rózsaszín','Egyik sem'],a:1,e:'A rózsaszín segítőtárs a piros főhős párja. A buborékok háttere is ugyanaz a szín a kettőnél.'},
+  {q:'Lehet egy segítőtárs értéke negatív?',o:['Igen, −1 vagy −2','Nem, a segítőtárs mindig segít'],a:0,e:'A negatív segítőtársat az ellenfeled főhőse mellé érdemes tenned.'}
+ ]});
+
+/* ---------- 3. A Gyulák és a győzelem ---------- */
+function gyk(s){return s.split('').map(gyM).join('');}
+var NYERT=[
+ [gyk('ppp'),0,'Három azonos szín: nyert.'],
+ [gyk('ppf'),1,'Két piros és egy fehér: se nem három azonos, se nem három különböző.'],
+ [gyk('pfz'),0,'Három különböző szín: nyert.'],
+ [gyk('nzz'),0,'A nemzeti Gyula itt zöldnek számít, így három zöld jön ki.'],
+ [gyk('nfz'),0,'A nemzeti Gyula itt pirosnak számít, így megvan a három különböző szín.'],
+ [gyk('nn'),1,'Két nemzeti Gyula még csak két lap. Bármilyen harmadikkal viszont azonnal nyer.'],
+ [gyk('ffzz'),1,'Négy Gyula, és mégsem elég! Bármilyen ötödik lappal viszont biztosan összejön.'],
+ [gyk('nnn'),0,'Három nemzeti Gyula is teljesíti a feltételt.']
+];
+var GYL=[['azonos','Nyerj <b>3 azonos</b> színnel!',function(l,ny){return ny&&['p','f','z'].some(function(c){return l.length===3&&l.every(function(x){return x===c;});});}],['kulon','Nyerj <b>3 különböző</b> színnel!',function(l,ny){return ny&&l.length===3&&l.indexOf('n')<0&&l[0]!==l[1]&&l[1]!==l[2]&&l[0]!==l[2];}],['nemzeti','Nyerj <b>nemzeti</b> Gyulával!',function(l,ny){return ny&&l.indexOf('n')>=0;}],['negy','Legyen <b>4 Gyulád</b> úgy, hogy még nem nyertél!',function(l,ny){return !ny&&l.length===4;}]];
+add({id:'gyulak',group:'alap',no:3,icon:'💛',title:'A Gyulák és a győzelem',
+ say:'Láttam Gyulát kormányszóvivőként, pizsamában, sőt kanapén rohadva is. Mindegyik ugyanannyit ér. A szín számít, nem a rang.',
+ body:function(){return ''+
+ '<div class="card"><h2>Négyféle Gyula</h2><div class="hand kozep">'+['p2','f1','z1','n1'].map(function(id){return gyH(id);}).join('')+'</div>'+
+ '<div class="grid2"><div class="mini"><h3>🎨 A színe</h3><p>Piros, fehér, zöld vagy <b>nemzeti</b>. A nemzeti Gyula bármelyik színnek megfelel, neked kell a legjobbat kihoznod belőle.</p></div>'+
+ '<div class="mini"><h3>✨ A Gyula-hatás</h3><p>A Gyula alján egy vagy több főhős látható +1-gyel vagy −1-gyel. Ha valamelyikük ebben a körben játékban van, <b>az ő pontszáma</b> ennyivel módosul a pontszámításkor.</p></div></div>'+
+ '<div class="tip">A Gyula-hatás <b>csak az adott körben</b> él, és nem változtatja meg a főhős alapértékét. Ha már megszerezted a Gyulát, a hatása nem számít többé, csak a színe.</div></div>'+
+ '<div class="card"><h2>🏅 Gyulagyűjtő</h2><p>Kattints a színekre, és gyűjts Gyulákat! Mikor áll össze a győzelem?</p>'+taskH('gyl',GYL)+'<div id="gylJ"></div></div>'+
+ '<div class="card"><h2>🤔 Nyert vagy sem?</h2><p>Ezek a Gyulák vannak előtted. Megnyerted velük a játékot?</p>'+sorterH('nyert',['🏆 Nyert','Még nem'],NYERT)+
+ '<div class="tip green"><b>Könnyű megjegyezni:</b> nemzeti Gyula nélkül legfeljebb 4 Gyulád lehet győzelem nélkül (kétszer kettő), az ötödik biztosan elég. Nemzeti Gyulával bármelyik három nyer.</div></div>';},
+ mount:function(root){
+  var l=[],box=$('#gylJ',root);
+  function draw(){
+   var ny=nyertE(l);
+   box.innerHTML='<div class="gyl" aria-live="polite">'+(l.map(gyM).join('')||'<span class="muted">Még nincs Gyulád.</span>')+'</div><div class="row">'+['p','f','z','n'].map(function(c){return '<button type="button" class="btn sm" data-c="'+c+'"'+(ny?' disabled':'')+'>+ '+gyM(c)+' '+GYSZ[c][0]+'</button>';}).join('')+'<button type="button" class="btn sm re">↺ Újrakezdés</button></div>'+
+    '<div class="msg '+(ny?'good':'')+'">'+(ny?'🏆 Megnyerted a játékot '+l.length+' Gyulával!':l.length<3?'Legalább 3 Gyula kell a győzelemhez.':'Van '+l.length+' Gyulád, de se 3 azonos, se 3 különböző nincs köztük.')+'</div>';
+  }
+  box.addEventListener('click',function(e){
+   if(e.target.closest('.re')){l=[];draw();return;}
+   var b=e.target.closest('[data-c]'); if(!b||b.disabled) return; l.push(b.dataset.c); draw();
+   var ny=nyertE(l); GYL.forEach(function(t){if(t[2](l,ny)) taskOk(root,'gyl',t[0]);});
+  });
+  draw(); sorterM(root,'nyert',NYERT,'nyert',2,'Pontosan! Mostantól a szomszédaid Gyuláit is ezzel a szemmel nézd: kinek hiányzik már csak egy?');
+ },
+ quiz:[
+  {q:'Van egy nemzeti és egy piros Gyulád. Melyik harmadikkal nyersz?',o:['Csak pirossal','Csak fehérrel vagy zölddel','Bármelyikkel'],a:2,e:'Pirossal három azonos, fehérrel vagy zölddel három különböző színed lesz, mert a nemzeti bármelyiket pótolja.'},
+  {q:'Két piros és két zöld Gyula van előtted. Nyertél?',o:['Igen, négy Gyula bőven elég','Nem'],a:1,e:'Három azonos vagy három különböző szín kell. Egy ötödik Gyulával viszont biztosan nyersz.'},
+  {q:'A felfedett Gyula alján Beni látható −1-gyel. Mit jelent ez?',o:['Aki Benit tette le, ebben a körben 1 ponttal kevesebbet kap','Beni alapértéke a játék végéig 4','Benit ebben a körben nem lehet letenni'],a:0,e:'A Gyula-hatás csak ebben a körben, csak a pontszámításkor él. Az alapérték 5 marad, és ez döntetlennél fontos.'},
+  {q:'Mi történik a már megszerzett Gyuláid hatásával a következő körökben?',o:['Tovább számít','Nem számít többé'],a:1,e:'Mindig csak az éppen felfedett Gyula hatása él.'}
+ ]});
+
+/* ---------- 4. Előkészületek ---------- */
+var HELYEK=[['gyula','💛','Gyula-pakli','a játéktér másik szélén, képpel lefelé'],['dobo','🗑️','Dobópakli','a húzópakli mellett, ennek kell helyet hagynotok'],['harc','⚔️','Lerakott főhősök','középen, mindenki maga elé teszi a sajátját'],['kez','🖐️','A kezedben tartott 5 lap','csak nálad, hogy más ne lássa'],['nyert','🏆','Megszerzett Gyulák','előtted, jól láthatóan']];
+var KEZ0=['ungabungak','amulett','zsolt','mokus','terv'],CS1=['alfonz','marko','masztur'],CS2=['fradista','petofi','bajusz'];
+add({id:'elokeszulet',group:'alap',no:4,icon:'🧰',title:'Előkészületek',
+ say:'Két pakli, öt lap, és már mehet is. A morzsát előtte söpörjétek felém!',
+ body:function(){return ''+
+ '<div class="card"><h2>🪑 Rendezd be az asztalt!</h2><p id="tKerd" aria-live="polite"></p>'+
+ '<div class="tabla" id="tabla"><button type="button" class="slot" data-s="gyula"></button><button type="button" class="slot" data-s="harc" style="grid-column:span 3"></button><button type="button" class="slot" data-s="dobo"></button><div class="slot ok"><span><b>🂠</b>Húzópakli</span></div>'+
+ '<button type="button" class="slot" data-s="nyert" style="grid-column:span 2"></button><button type="button" class="slot" data-s="kez" style="grid-column:span 4"></button></div><div class="msg" id="tMsg">A húzópakli már a helyén van, a játéktér egyik szélén.</div></div>'+
+ '<div class="card"><h2>✅ Lépésről lépésre</h2>'+checkH([
+  '<b>Válogassátok szét</b> a két paklit: a 28 Gyula külön kerül a 72 lapos húzópaklitól.',
+  '<b>Keverjétek meg</b> alaposan mindkettőt.',
+  '<b>Tegyétek a paklikat</b> a játéktér két szélére, a húzópakli mellett pedig hagyjatok helyet a dobópaklinak.',
+  '<b>Osszatok</b> mindenkinek 5 lapot a húzópakliból.',
+  '<b>Nézzétek meg, van-e főhősötök!</b> Mindenkinek legalább egy főhősre szüksége van.'])+'</div>'+
+ '<div class="card"><h2>😱 Nincs főhősöd?</h2><p>Dobj el <b>3 tetszőleges lapot</b>, és húzz helyettük 3 újat. Addig ismételd, amíg nem lesz legalább egy főhősöd. Próbáld ki!</p><div id="csereJ"></div>'+
+ '<p class="muted">Nem is olyan ritka: 72 lapból 32 főhős, így nagyjából minden huszonegyedik kezdőkézből hiányzik a főhős.</p></div>';},
+ mount:function(root){
+  var sor=shuffle(HELYEK),k=0,ker=$('#tKerd',root),msg=$('#tMsg',root),miss=0;
+  function kerd(){ker.innerHTML=k<sor.length?'Hová kerül: <b style="font-size:20px">'+sor[k][1]+' '+sor[k][2]+'</b>? Kattints a helyére!':'🎉 <b>Kész az asztal!</b>';}
+  $$('button.slot',root).forEach(function(s){s.setAttribute('aria-label','Üres hely');s.addEventListener('click',function(){
+   if(k>=sor.length||s.classList.contains('ok'))return; var x=sor[k];
+   if(s.dataset.s===x[0]){s.classList.add('ok');s.disabled=true;s.removeAttribute('aria-label');s.innerHTML='<span><b>'+x[1]+'</b>'+x[2]+'</span>';msg.className='msg good';msg.innerHTML='Úgy van: '+x[3]+'.';k++;kerd();if(k===sor.length&&reward(2,s,'tabla'))confetti(40);}
+   else{miss++;restart(s,'shake');msg.className='msg bad';msg.innerHTML=miss<2?'Nem ide való. Próbáld máshol!':'Nem ide való. Segítek: '+x[2].toLowerCase()+' – '+x[3]+'.';}
+  });});
+  kerd(); checkM(root,'elok','Minden kipipálva. Ilyen gyorsan még a postás sem végez.');
+  var box=$('#csereJ',root),H,sel,n;
+  function uj(){H=KEZ0.slice();sel={};n=0;draw('Öt lap, és egyik sem főhős. Jelöld ki, melyik hármat dobod el!','');}
+  function draw(m,c){
+   var van=H.some(function(id){return kar(id).t==='f';});
+   box.innerHTML='<div class="hand">'+H.map(function(id,i){return cardH(kar(id),'data-k="'+i+'"'+(van?' disabled':''),sel[i]?'sel':'');}).join('')+'</div><div class="msg '+c+'" aria-live="polite">'+m+'</div><div class="row" style="margin-top:10px">'+(van?'':'<button type="button" class="btn sm primary go">Eldobom, és húzok 3 újat</button>')+'<button type="button" class="btn sm re">↺ Újrakezdés</button></div>';
+  }
+  box.addEventListener('click',function(e){
+   if(e.target.closest('.re')){uj();return;}
+   var b=e.target.closest('.kt'),db=Object.keys(sel).length;
+   if(b&&!b.disabled){var i=+b.dataset.k;if(sel[i])delete sel[i];else if(db<3)sel[i]=1;else{draw('Pontosan 3 lapot kell eldobnod, nem többet.','bad');return;}draw('Kijelölve: '+Object.keys(sel).length+' / 3 lap.','');return;}
+   if(!e.target.closest('.go')) return;
+   if(db!==3){draw('Pontosan <b>3 lapot</b> jelölj ki! Most '+db+' van kijelölve.','bad');return;}
+   H=H.filter(function(_,i){return !sel[i];}).concat(n?CS2:CS1);sel={};n++;
+   if(n<2) draw('Három új lap, de főhős most sincs köztük. Ilyenkor <b>újra</b> eldobsz 3-at.','bad');
+   else{draw('🎉 Megjött Petőfi Sándor! Van főhősöd, kezdődhet a játék.','good');reward(1,box,'csere');}
+  });
+  uj();
+ },
+ quiz:[
+  {q:'Hány lappal kezdesz?',o:['3','5','7'],a:1,e:'Öttel, és minden kör végén újra ötre húzol fel.'},
+  {q:'Nincs főhős a kezedben. Mi a teendő?',o:['Kimaradsz ebből a körből','Eldobsz 3 tetszőleges lapot, és húzol 3 újat','Eldobod mind az 5 lapot'],a:1,e:'És ezt addig ismétled, amíg nem lesz legalább egy főhősöd.'},
+  {q:'Melyik pakli mellett kell helyet hagyni a dobópaklinak?',o:['A húzópakli mellett','A Gyula-pakli mellett'],a:0,e:'A kijátszott és az elégetett lapok ide kerülnek. A Gyulák sosem mennek a dobópakliba.'}
+ ]});
+
+/* ---------- 5. Egy kör menete ---------- */
+var LEPESEK=[
+ ['A Gyula felfedése','Megfordítjátok a Gyula-pakli legfelső lapját.','Fordítsátok fel a Gyula-pakli legfelső lapját: ebben a körben <b>őt kell legyőzni</b>. Nézzétek meg a színét, és azt is, melyik főhősnek ad +1-et vagy −1-et.'],
+ ['A főhősök kijátszása','Titokban választotok, aztán egyszerre fordítjátok fel.','Mindenki <b>titokban</b> választ egy főhőst a kezéből, és képpel lefelé maga elé teszi. Ha mindenki kész, <b>egyszerre</b> fordítjátok fel őket. Egyes különös történések már ekkor kijátszhatók, ezért figyeljétek a kártyák felső sávját!'],
+ ['A harc','Fejenként legfeljebb 2 további lap.','Mindenki <b>legfeljebb 2 további lapot</b> használhat fel: segítőtársat tehet le, különös történést játszhat ki, vagy elégethet egy lapot. Nincs kötött sorrend: bárki kezdheti, a többiek pedig reagálhatnak.'],
+ ['Pontszámítás és a kör vége','A legmagasabb végső pontszám nyer.','Ha senki sem akar vagy tud több lapot kijátszani, összeszámoljátok a pontokat. A győztes maga elé teszi a Gyulát, a kijátszott lapok a dobópakliba kerülnek, és mindenki <b>5 lapra</b> húzza fel a kezét.']
+];
+var SOR=[
+ ['Felfordítjátok a legfelső Gyulát','most derül ki, kit kell legyőzni, és kinek ad vagy vesz el pontot.'],
+ ['Mindenki titokban letesz egy főhőst','képpel lefelé, maga elé.'],
+ ['Egyszerre felfordítjátok a főhősöket','innentől kezdődhet a harc.'],
+ ['Segítőtársak, különös történések, égetés','fejenként legfeljebb 2 lap.'],
+ ['Összeszámoljátok a pontokat','innentől senki sem játszhat ki lapot.'],
+ ['A győztes elveszi a Gyulát','és maga elé teszi.'],
+ ['A kijátszott lapok a dobópakliba kerülnek','a főhősök, a segítőtársak és a különös történések is.'],
+ ['Mindenki 5 lapra húz','a győztes kezdi, utána az óramutató járásával ellentétes irányban haladtok.']
+];
+add({id:'kor',group:'alap',no:5,icon:'🔁',title:'Egy kör négy lépése',
+ say:'Minden kör ugyanúgy zajlik: Gyula, főhősök, harc, számolás. A kiabálás a harmadik lépés környékén szokott kezdődni.',
+ body:function(){return ''+
+ '<div class="card"><h2>Lapozd végig a lépéseket!</h2><div class="phs" id="fz">'+LEPESEK.map(function(f,i){return '<button type="button" data-i="'+i+'" class="'+(i?'':'on')+'">'+(i+1)+'. '+['Gyula','Főhősök','Harc','Pontszámítás'][i]+'</button>';}).join('')+'</div><div class="phasebox" id="fzBox" aria-live="polite"></div>'+
+ '<div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="fzNext">Következő lépés →</button></div></div>'+
+ '<div class="card"><h2>🔢 Rakd sorba!</h2>'+orderH('sor')+'</div>'+
+ '<div class="card"><h2>↺ A húzás iránya</h2><p>A kör végén a <b>győztes húz először</b>, utána az <b>óramutató járásával ellentétes</b> irányban jönnek a többiek. Itt felülről látod az asztalt, és <b>Ica néni</b> nyerte a kört. Kattints a játékosokra abban a sorrendben, ahogyan húznak!</p><div id="iranyJ"></div></div>';},
+ mount:function(root){
+  var k=0,seen={0:1},b=$('#fzBox',root);
+  function draw(){var f=LEPESEK[k];$$('#fz button',root).forEach(function(x,i){x.classList.toggle('on',i===k);});b.innerHTML='<h3>'+(k+1)+'. '+f[0]+'</h3><p>'+f[2]+'</p>';}
+  function go(i,el){k=i;seen[i]=1;draw();if(Object.keys(seen).length===4)reward(1,el,'lepesek');}
+  $$('#fz button',root).forEach(function(x){x.addEventListener('click',function(){go(+x.dataset.i,x);});});
+  $('#fzNext',root).addEventListener('click',function(){go((k+1)%4,this);});
+  draw(); orderM(root,'sor',SOR,'sor',2,'Ez egy teljes kör! Most jöhet a következő Gyula.');
+  /* ülésrend felülnézetben, az óramutató járása szerint: fent, jobbra, lent, balra */
+  var N=['Ica néni','Ödön','Te','Marika'],box=$('#iranyJ',root),z;
+  function kor(m,c){box.innerHTML='<div class="kerek">'+N.map(function(n,i){return '<button type="button" class="btn sm hely h'+i+(z.indexOf(i)>=0?' on':'')+'" data-i="'+i+'">'+(z.indexOf(i)>=0?(z.indexOf(i)+1)+'. ':'')+n+(i===0?' 🏆':'')+'</button>';}).join('')+'<span class="nyil" aria-hidden="true">'+(z.length===4?'↺':'?')+'</span></div><div class="msg '+c+'" aria-live="polite">'+m+'</div><div class="row" style="margin-top:10px"><button type="button" class="btn sm re">↺ Újrakezdés</button></div>';}
+  function uj(){z=[];kor('Ki húz először?','');}
+  box.addEventListener('click',function(e){
+   if(e.target.closest('.re')){uj();return;}
+   var h=e.target.closest('.hely'); if(!h||z.length===4) return; var i=+h.dataset.i,jo=[0,3,2,1][z.length];
+   if(z.indexOf(i)>=0) return;
+   if(i!==jo){kor(z.length?'Nem ő jön. Az óramutató felülnézetben jobbra indul, ti pedig pont <b>ellenkezőleg</b> haladtok.':'Mindig a kör győztese húz először.','bad');return;}
+   z.push(i); if(z.length===4){kor('🎉 Pontosan: az óramutatóval szemben haladtok. Az asztalnál ez azt jelenti, hogy a győztes után a <b>jobb kezénél</b> ülő szomszédja húz.','good');reward(1,$('.msg',box),'irany');} else kor('Így van! Ki a következő?','good');
+  });
+  uj();
+ },
+ quiz:[
+  {q:'Hogyan kerülnek az asztalra a főhősök?',o:['Sorban, mindenki látja az előzőt','Mindenki titokban, képpel lefelé, aztán egyszerre fordítjátok fel','A győztes kezdi, a többiek reagálnak'],a:1,e:'Ezért ér annyit a blöff: a felfordításig senki sem tudhatja biztosan, mit tettél le.'},
+  {q:'Hány további lapot használhatsz fel a harcban a főhősödön kívül?',o:['Legfeljebb 1-et','Legfeljebb 2-t','Ahányat szeretnél'],a:1,e:'Legfeljebb kettőt, és az elégetett lap is beleszámít.'},
+  {q:'Ki kezdi a húzást a kör végén?',o:['A kör győztese','Az osztó','Akinek a legkevesebb lapja van'],a:0,e:'Utána az óramutató járásával ellentétes irányban haladtok, amíg mindenkinél 5 lap nem lesz.'},
+  {q:'Hová kerülnek a kijátszott segítőtársak a kör végén?',o:['A dobópakliba','Vissza a kezedbe','A húzópakli aljára'],a:0,e:'Minden kijátszott lap a dobópakliba megy, a főhősöd is. Csak a megszerzett Gyula marad előtted.'}
+ ]});
+
+/* ---------- 6. A harc ---------- */
+var ERNEMER=[
+ ['A szomszéd főhőse mellé teszel egy −2-es segítőtársat.',0,'A segítőtársat <b>bármelyik</b> főhős mellé teheted. Erre való a mínusz.'],
+ ['Elégetsz két lapot, csak azért, hogy a kör végén újakat húzhass.',0,'Az égetés egy-egy lapnak számít, tehát mindkét lehetőségedet elhasználtad. De szabályos.'],
+ ['Rosszul számoltál, ezért visszaveszed az imént lerakott segítőtársat.',1,'A kijátszott lapot nem veheted vissza, és ki sem cserélheted.'],
+ ['Leteszel egy segítőtársat, és utána elégetsz egy lapot.',0,'A két lehetőséget szabadon kombinálhatod.'],
+ ['Kijátszol két segítőtársat és egy különös történést.',1,'Ez három lap. A főhősödön kívül legfeljebb kettőt használhatsz fel.'],
+ ['Már számoljátok a pontokat, amikor eszedbe jut egy jó különös történés, és gyorsan kijátszod.',1,'A pontszámítás megkezdése után senki sem játszhat ki semmit, különös történést sem.'],
+ ['Egyetlen lapot sem teszel le a főhősöd mellé.',0,'Nem kötelező. Ha senki sem tesz le lapot, a főhősök alapértéke, az extra hatások és a Gyula-hatás döntenek.'],
+ ['Megvárod, mit lépnek a többiek, és csak azután teszel le lapot.',0,'Nincs kötött sorrend, a pontszámításig bármikor reagálhatsz.']
+];
+var FEJT1=[
+ {t:'Segíts vagy árts',max:1,s:'Beni 5 pontot ér, Ica néni macskája 6-ot. Nyerd meg a kört <b>egyetlen</b> lappal!',pl:[['Te','beni'],['Ica néni','macska']],hand:['zoldfecskes','zsolt'],ok:'Kétféleképpen is nyerhettél: vagy magadnak adsz 2 pontot, vagy Ica nénitől veszel el kettőt.'},
+ {t:'Ketten ellened',max:2,s:'Két hatos áll a te hármasod ellen. Két lapod van rájuk.',pl:[['Te','mumus'],['Ica néni','edesapa'],['Ödön','renato']],hand:['ungabungak','masztur','zoldfecskes'],ok:'Több ellenfélnél a saját főhősödet érdemes erősíteni, mert egy mínusz csak egyiküket gyengíti.'},
+ {t:'Egyet ide, egyet oda',max:2,s:'Ica néni Petőfije mellett már ott áll Marko, így 8 pontnál tart.',pl:[['Te','beni'],['Ica néni','petofi',['marko']]],hand:['ungabungak','masztur'],ok:'Neked +2, neki −2: ez összesen 4 pont különbség két lapból.'}
+];
+add({id:'harc',group:'halado',no:6,icon:'⚔️',title:'A harc',
+ say:'Most jön a java. Fejenként két lap, és senki sem mondja meg, mikor teheted le. Én mindig megvárom, amíg a többiek elfáradnak.',
+ body:function(){return ''+
+ '<div class="card"><h2>Két lap, háromféle lehetőség</h2><p>A felfordított főhősök után mindenki <b>legfeljebb 2 további lapot</b> használhat fel. Bárki kezdheti, a többiek pedig a pontszámításig bármikor reagálhatnak.</p><div class="grid3">'+
+ '<div class="mini"><h3>🤝 Segítőtárs</h3><p><b>Bármelyik</b> főhős mellé teheted, a sajátod és a másé mellé is. A módosító értéke hozzáadódik a főhős pontszámához, vagy levonódik belőle.</p></div>'+
+ '<div class="mini"><h3>🌪️ Különös történés</h3><p>Azt teszed, amit a kártya ír, és akkor, amikor a felső sávja engedi.</p></div>'+
+ '<div class="mini"><h3>🔥 Égetés</h3><p>Kijátszás helyett eldobsz egy lapot a kezedből a dobópakliba. Hatása nincs, viszont a kör végén újat húzol helyette.</p></div></div>'+
+ '<div class="tip red"><b>Ami az asztalon van, az ott marad.</b> A kijátszott lapot nem veheted vissza, és ki sem cserélheted. Előbb számolj, aztán csapd le!</div>'+
+ '<div class="tip blue"><b>Mindenki a másikra vár?</b> Kezdjetek el visszaszámolni háromtól. Ha közben senki sem tesz le lapot, jöhet a pontszámítás.</div></div>'+
+ '<div class="card"><h2>🚦 Ér vagy nem ér?</h2>'+sorterH('ernemer',['✅ Ér','🚫 Nem ér'],ERNEMER)+'</div>'+
+ '<div class="card"><h2>🧩 Döntsd el a harcot!</h2><p>Három helyzet, igazi kártyákkal. Kattints egy lapra, aztán arra a főhősre, amelyik mellé teszed!</p>'+fejtoroH('fejt1')+'</div>';},
+ mount:function(root){sorterM(root,'ernemer',ERNEMER,'ernemer',2);fejtoroM(root,'fejt1',FEJT1,'fejt1','Három helyzet, három győzelem. Ica néni már érdeklődik, ki tanított.');},
+ quiz:[
+  {q:'Elégettél egy lapot. Hány segítőtársat tehetsz még le ebben a körben?',o:['Egyet sem','Legfeljebb egyet','Legfeljebb kettőt'],a:1,e:'Az égetés is beleszámít a két lapba, tehát már csak egy lehetőséged maradt.'},
+  {q:'Kinek a főhőse mellé tehetsz segítőtársat?',o:['Csak a sajátom mellé','Csak az ellenfeleké mellé','Bármelyik főhős mellé'],a:2,e:'A pluszost általában magad mellé, a mínuszost a vetélytársad mellé teszed.'},
+  {q:'Kötelező felhasználnod a két lapot?',o:['Igen','Nem'],a:1,e:'Ha jól állsz, nyugodtan tartogathatod őket. Igaz, akkor a kör végén kevesebb új lapot húzol.'},
+  {q:'Mi az égetés haszna?',o:['Az elégetett lap értékét megkapja a főhősöd','Megszabadulsz egy rossz laptól, és a kör végén újat húzol helyette','Az ellenfélnek is el kell dobnia egy lapot'],a:1,e:'Mindig 5 lapra húzol fel, így az elégetett lap helyére is új érkezik.'}
+ ]});
+
+/* ---------- 7. Pontszámítás ---------- */
+var KIE=[
+ ['Mikulás <b>főhőslapján</b> a buborékban Mr. Mediaworks látható: +1',0,'Ha Mr. Mediaworks játékban van, <b>Mikulás</b> kap +1 pontot.'],
+ ['Bajusz úrfi <b>segítőtárslapján</b> a buborékban Gyula édesapja látható: −1',0,'Ha Gyula édesapja játékban van, <b>Bajusz úrfi</b> csak +1-et ad a +2 helyett.'],
+ ['A Téli <b>Gyula</b> alján Gyula édesapjának szobatársa látható: +1',1,'A Gyulákon az ábrázolt főhős módosul: a <b>szobatárs</b> kap +1 pontot.'],
+ ['Egy nemzeti <b>Gyula</b> alján Petőfi Sándor látható: −1',1,'<b>Petőfi</b> kap 1 ponttal kevesebbet, ha ebben a körben játékban van.']
+];
+var FEJT2=[
+ {t:'Az alattomos buborék',max:1,gy:'f2',s:'A macska a Gyulától +1-et kap, így 7 pontja van. Melyik lap segít igazán? Nézd meg a buborékokat!',pl:[['Te','renato'],['Ica néni','macska'],['Ödön','edesapa']],hand:['bajusz','mokus'],ok:'A mókus Renátó mellett +2-t ér, Bajusz úrfi viszont Gyula édesapja miatt csak +1-et. A nagyobb szám nem mindig ér többet!'},
+ {t:'Színre színt',max:1,s:'Mr. Mediaworks lapján szín hatás van. Két +2-es közül választhatsz, de csak az egyik elég.',pl:[['Te','mediaworks'],['Ica néni','szobatars',['marko']]],hand:['zoldfecskes','bajusz'],ok:'Bajusz úrfi is lila, ezért a +2 mellé jár a +1 szín hatás. A rózsaszín lappal csak döntetlen lett volna, azonos alapértékkel.'},
+ {t:'Két legyet egy csapásra',max:1,gy:'f1',s:'A Téli Gyula neked kedvez: 4 pontod van. De Beni 5-nél, Gyula édesapja 6-nál tart, és csak egy lapod lehet.',pl:[['Te','szobatars'],['Ica néni','beni'],['Ödön','edesapa']],hand:['nyugger','masztur','fradista'],ok:'Fradista fazon Ödöntől 2 pontot vesz el, és pusztán azzal, hogy játékban van, Benit is gyengíti. Mindhárman 4 pontnál álltok, és a te alapértéked a legkisebb.'}
+];
+var PELDA={gy:'f2',pl:[{n:'Te',hero:'beni',h:[{id:'bajusz'}]},{n:'Ica néni',hero:'edesapa',h:[{id:'fradista'}]}]};
+var SZAMF=['mikulas','beni','renato','szobatars','edesapa','lud','mediaworks','petofi','mumus','macska'],SZAMS=['ungabungak','nyugger','fradista','zoldfecskes','mokus','zsolt','bajusz','masztur','marko','alfonz'],
+ SZAMP=[['mikulas','mediaworks'],['beni','fradista'],['ungabungak','alfonz'],['marko','zsolt'],['bajusz','edesapa'],['masztur','mikulas'],['mokus','renato'],['mediaworks','bajusz'],['mediaworks','masztur']];
+/* véletlen asztal igazi lapokból, amelyen legalább egy hatás is működik */
+function szamAsztal(){
+ for(var z=0;z<400;z++){
+  var par=pick(SZAMP),f=shuffle(par.filter(function(x){return kar(x).t==='f';}).concat(shuffle(SZAMF))).filter(function(x,i,a){return a.indexOf(x)===i;}),s;
+  f=par.filter(function(x){return kar(x).t==='f';}).concat(f).filter(function(x,i,a){return a.indexOf(x)===i;}).slice(0,3);
+  s=par.filter(function(x){return kar(x).t==='s';}).concat(shuffle(SZAMS)).filter(function(x,i,a){return a.indexOf(x)===i;}).slice(0,2+rnd(2));
+  var T={gy:pick(['f1','f2','f3','z1','n1']),pl:shuffle(f).map(function(x,i){return {n:['Te','Ica néni','Ödön'][i],hero:x,h:[]};})};
+  s.forEach(function(x){pick(T.pl).h.push({id:x});});
+  var jo=T.pl.map(function(_,i){return i;}).filter(function(i){return pont(T,i).l.some(function(x){return x[2]!=='alap'&&x[2]!=='segit';})&&T.pl[i].h.length;});
+  if(jo.length) return {T:T,i:pick(jo)};
+ }
+ return {T:PELDA,i:0};
+}
+add({id:'pontozas',group:'halado',no:7,icon:'🧮',title:'Pontszámítás',
+ say:'Itt szokott kitörni a vita. Nem azért, mert nehéz, hanem mert mindenki csak a saját pluszait veszi észre.',
+ body:function(){return ''+
+ '<div class="card"><h2>Miből áll össze a végső pontszám?</h2><ol class="steps">'+
+ '<li><b>Alapérték.</b> A főhős sarkában lévő szám.</li>'+
+ '<li><b>Segítőtársak.</b> Hozzáadod vagy levonod a mellette lévők módosító értékét. Ha egy különös történésnek is van értéke, azt is.</li>'+
+ '<li><b>Szín hatás</b> '+ico('i-szin')+' Ha a főhősön rajta van ez a jel, és van mellette <b>azonos színű</b> segítőtárs, +1 pont jár. Két azonos színű segítőtársért is csak egyszer.</li>'+
+ '<li><b>Extra hatások.</b> Megnézed a főhős és a mellette lévő segítőtársak buborékját. Ha a buborékban lévő lap <b>bárhol az asztalon</b> játékban van, a buborékot viselő lap értéke módosul.</li>'+
+ '<li><b>Gyula-hatás.</b> Ha a főhősöd látható a Gyula alján, hozzáadod vagy levonod az ott lévő számot.</li></ol>'+
+ '<div class="tip"><b>A hatás nem törli a módosító értéket.</b> Fradista fazon a −2-jét annak a főhősnek adja, amelyik mellett áll. Benitől pedig ezen felül elvesz 1 pontot, akárhol is áll.</div></div>'+
+ '<div class="card"><h2>🧾 Számoljuk végig együtt!</h2><p>Te Benit tetted le Bajusz úrfival, Ica néni pedig Gyula édesapját. Mellé valaki odatette Fradista fazont.</p><div id="peldaJ"></div></div>'+
+ '<div class="card"><h2>🫧 Kinek a pontja változik?</h2><p>A buborék mást jelent a húzópakli lapjain, mint a Gyulákon. Ezt keverik össze a legtöbben!</p>'+sorterH('kie',['Akinek a lapján a buborék van','Akit a buborék ábrázol'],KIE)+'</div>'+
+ '<div class="card"><h2>🎯 Mennyi a vége?</h2><p>Véletlen asztalok igazi lapokból. Mennyi a <b>kiemelt</b> főhős végső pontszáma?</p>'+taskH('szam',[['1','Számolj ki egyet hibátlanul!'],['3','Legyen meg 3 helyes!'],['6','Legyen meg 6 helyes!']])+'<div id="szamJ"></div></div>'+
+ '<div class="card"><h2>🧩 Használd ki a buborékokat!</h2>'+fejtoroH('fejt2')+'</div>';},
+ mount:function(root){
+  /* közös példa, tételenként */
+  var pb=$('#peldaJ',root),pk,ossz=PELDA.pl.map(function(_,i){return pont(PELDA,i).l;}),db=ossz[0].length+ossz[1].length;
+  function pelda(){
+   var m=pk;
+   pb.innerHTML=gyulaSor(PELDA.gy)+'<div class="asztal">'+PELDA.pl.map(function(p,i){var l=ossz[i].slice(0,m),n=0;m=Math.max(0,m-ossz[i].length);l.forEach(function(x){n+=x[1];});
+    return '<div class="jat'+(i?'':' en')+'"><div class="jh"><span class="jn">'+p.n+'</span>'+(l.length?'<span class="jp">'+n+'</span>':'')+'</div><div class="js">'+cardH(kar(p.hero),'','st','div')+'<div class="jsg">'+p.h.map(function(s){return segH(s);}).join('')+(l.length?'<ul class="szamla">'+l.map(function(x){return '<li class="'+x[2]+'"><span>'+x[0]+'</span><b>'+(x[2]==='alap'?x[1]:elo(x[1]))+'</b></li>';}).join('')+'</ul>':'')+'</div></div></div>';}).join('')+'</div>'+
+    '<div class="msg'+(pk===db?' good':'')+'" aria-live="polite">'+(pk===0?'Kattints a gombra, és jön az első tétel!':pk<db?'Eddig '+pk+' / '+db+' tétel.':'Négy-négy pont! Hiába a hat az ötös ellen, döntetlen lett. Ilyenkor a <b>kisebb alapérték</b> nyer, vagyis te. Erről szól a következő fejezet.')+'</div>'+
+    '<div class="row" style="margin-top:10px">'+(pk<db?'<button type="button" class="btn sm primary kov">Következő tétel →</button>':'')+'<button type="button" class="btn sm re">↺ Újrakezdés</button></div>';
+  }
+  pb.addEventListener('click',function(e){if(e.target.closest('.re'))pk=0;else if(e.target.closest('.kov')){pk++;if(pk===db)reward(1,e.target,'pelda');}else return;pelda();});
+  pk=0;pelda();
+  sorterM(root,'kie',KIE,'kie',2,'Ez az! Főhősön és segítőtárson a buborék <b>viselője</b> változik, a Gyulán pedig az, <b>aki a képen van</b>.');
+  /* számolós gyakorlat */
+  var sb=$('#szamJ',root),A,jo=0,kesz1;
+  function uj(){
+   A=szamAsztal();kesz1=null;var r=pont(A.T,A.i),v=[r.n],alap=r.l.filter(function(x){return x[2]==='alap'||x[2]==='segit';}).reduce(function(a,x){return a+x[1];},0);
+   [alap,r.n+1,r.n-1,r.n+2,r.n-2].forEach(function(x){if(v.length<4&&v.indexOf(x)<0)v.push(x);});
+   A.v=v.sort(function(a,b){return a-b;});szam('Mennyi <b>'+kar(A.T.pl[A.i].hero).n+'</b> végső pontszáma?','');
+  }
+  function szam(m,c){
+   sb.innerHTML=gyulaSor(A.T.gy)+'<div class="asztal">'+A.T.pl.map(function(_,i){return helyH(A.T,i,{elso:i===A.i,szamla:kesz1!==null&&i===A.i,pont:kesz1!==null});}).join('')+'</div><div class="msg '+c+'" aria-live="polite">'+m+'</div>'+
+    '<div class="row" style="margin-top:10px">'+(kesz1===null?A.v.map(function(x){return '<button type="button" class="btn szb" data-v="'+x+'">'+(x<0?'−'+(-x):x)+'</button>';}).join(''):'<button type="button" class="btn sm primary uj">Jöhet a következő →</button>')+'<span class="muted">Helyes válaszok: '+jo+'</span>'+(kesz1===null?'<button type="button" class="btn sm uj">↺ Másik asztalt kérek</button>':'')+'</div>';
+  }
+  sb.addEventListener('click',function(e){
+   if(e.target.closest('.uj')){uj();return;}
+   var b=e.target.closest('.szb'); if(!b) return; var r=pont(A.T,A.i).n; kesz1=+b.dataset.v;
+   if(kesz1===r){jo++;szam('🎉 Pontosan '+r+'! A tételeket a főhős mellett látod.','good');['1','3','6'].forEach(function(t){if(jo>=+t)taskOk(root,'szam',t);});}
+   else szam('Nem egészen: a helyes válasz <b>'+r+'</b>. Nézd végig a tételeket, melyik maradt ki!','bad');
+  });
+  uj();
+  fejtoroM(root,'fejt2',FEJT2,'fejt2','Te már a buborékokat is olvasod! Innentől veled nem szívesen ülnek le kártyázni.');
+ },
+ quiz:[
+  {q:'Beni Fradista fazonnal van egy asztalon, de Fradista egy másik főhős mellett áll. Él Beni −1-es extra hatása?',o:['Igen, elég, ha Fradista bárhol játékban van','Nem, csak akkor élne, ha Beni mellett állna'],a:0,e:'A „játékban van” az egész asztalra vonatkozik.'},
+  {q:'Mr. Mediaworks (lila, szín hatással) mellett két lila segítőtárs áll. Mennyi szín hatás jár?',o:['+1','+2','Semennyi'],a:0,e:'A szín hatás körönként csak egyszer jár.'},
+  {q:'Mikulás 3-as, a buborékjában Mr. Mediaworks: +1. Mr. Mediaworks az ellenfeled főhőse. Hány pontja van Mikulásnak segítőtárs nélkül?',o:['3','4','2'],a:1,e:'3 + 1 = 4. Nem baj, hogy Mr. Mediaworks az ellenfélé, a lényeg, hogy játékban van.'},
+  {q:'A Kanapén rohadó Gyula alján Nyakkendős macska +1. Kinek jár ez a pont?',o:['Annak, aki a macskát tette le főhősnek','Annak, aki a Gyulát felfordította','Mindenkinek'],a:0,e:'A Gyulákon mindig az ábrázolt főhős pontszáma módosul.'},
+  {q:'Elégettél egy segítőtársat. Számít a jelenléte mások extra hatásánál?',o:['Igen, hiszen felhasználtad','Nem, mert a dobópakliban van, nem játékban'],a:1,e:'Az elégetett lap nincs játékban, így egyetlen buborékot sem kapcsol be.'}
+ ]});
+
+/* ---------- 8. Döntetlen és párbaj ---------- */
+function al(n,p,a){return '<b>'+n+':</b> '+p+' pont <small>(alapérték '+a+')</small>';}
+var KINYER=[
+ [[al('Te',7,5),al('Ica néni',6,6),al('Ödön',5,3)].join('<br>'),0,'Nincs döntetlen, a legmagasabb végső pontszám nyer.'],
+ [[al('Te',6,6),al('Ica néni',6,4),al('Ödön',3,3)].join('<br>'),1,'6–6 a döntetlen. Ica néni alapértéke kisebb, ezért ő nyer.'],
+ [[al('Te',5,4),al('Ica néni',5,4),al('Ödön',4,3)].join('<br>'),3,'A pontszám és az alapérték is egyforma: te és Ica néni párbajoztok. Ödön kimarad belőle.'],
+ [[al('Te',7,5),al('Ica néni',7,5),al('Ödön',7,3)].join('<br>'),2,'Hárman is 7 ponton állnak, de Ödön alapértéke a legkisebb.'],
+ [[al('Te',2,3),al('Ica néni',1,6),al('Ödön',0,5)].join('<br>'),0,'Két ponttal is lehet nyerni, ha a többieket még jobban szétszedték.']
+];
+add({id:'dontetlen',group:'halado',no:8,icon:'🗝️',title:'Döntetlen és párbaj',
+ say:'Döntetlennél a gyengébb főhős nyer. Végre egy szabály, amely a galamboknak is kedvez.',
+ body:function(){return ''+
+ '<div class="card"><h2>Ha egyforma a pontszám</h2><ol class="steps">'+
+ '<li><b>A kisebb alapérték nyer.</b> A kártya sarkában lévő számot nézitek, minden hatás nélkül. A Gyula-hatás sem számít bele.</li>'+
+ '<li><b>Az alapérték is egyforma? Párbaj!</b> A párbajozók választanak egy-egy lapot a kezükből, képpel lefelé leteszik, aztán egyszerre felfordítják.</li>'+
+ '<li><b>Több kulcs nyer.</b> A lap jobb felső sarkában lévő kulcsokat számoljátok. Ha egy lapon nincs kulcs, 0 pontot ér.</li>'+
+ '<li><b>A párbaj is döntetlen?</b> Akkor ezt a Gyulát senki sem győzi le. A Gyula-pakli <b>aljára</b> kerül, a többi lap pedig a dobópakliba.</li></ol>'+
+ '<div class="tip">A párbajlap <b>nem számít bele</b> a két további lapba, tehát akkor is letehetsz egyet, ha a harcban mindkettőt felhasználtad. Párbaj után a dobópakliba kerül.</div></div>'+
+ '<div class="card"><h2>⚖️ Ki viszi a Gyulát?</h2>'+sorterH('kinyer',['Te','Ica néni','Ödön','Párbaj'],KINYER)+'</div>'+
+ '<div class="card"><h2>🗝️ Párbaj Ica nénivel</h2><p>5–5 a végső pontszám, és mindkettőtök alapértéke 4. Válassz egy lapot a kezedből!</p>'+taskH('parb',[['nyer','Nyerd meg a párbajt!'],['dont','Nézd meg, mi történik, ha ez is döntetlen!']])+'<div id="parbJ"></div></div>';},
+ mount:function(root){
+  sorterM(root,'kinyer',KINYER,'kinyer',2,'Hibátlan bíró lennél. Pontszám, alapérték, kulcsok: mindig ebben a sorrendben.');
+  var kez=['marko','mokus','amulett','alfonz'],ell=['beni','zsolt','bajusz'],n=-1,box=$('#parbJ',root),v;
+  function uj(){n=(n+1)%ell.length;v=null;draw('Ica néni lapja már az asztalon van, képpel lefelé. Te mit teszel le?','');}
+  function draw(m,c){
+   var e=kar(ell[n]);
+   box.innerHTML='<div class="par"><div><h4 class="lblh">Te</h4>'+(v===null?'<div class="kt ures"><span>Válassz lapot!</span></div>':cardH(kar(kez[v]),'','st','div'))+'</div><span class="vs">VS</span><div><h4 class="lblh">Ica néni</h4>'+(v===null?'<div class="kt hat" role="img" aria-label="Képpel lefelé fordított lap"><span>?</span></div>':cardH(e,'','st','div'))+'</div></div>'+
+    '<div class="msg '+c+'" aria-live="polite">'+m+'</div><h4 class="lblh">A kezed</h4><div class="hand">'+kez.map(function(id,i){return cardH(kar(id),'data-k="'+i+'"'+(v===null?'':' disabled'),v===i?'used':'');}).join('')+'</div><div class="row"><button type="button" class="btn sm re">↺ Újabb párbaj</button></div>';
+  }
+  box.addEventListener('click',function(ev){
+   if(ev.target.closest('.re')){uj();return;}
+   var b=ev.target.closest('.kt[data-k]'); if(!b||b.disabled) return; v=+b.dataset.k;
+   var a=kar(kez[v]).key,e=kar(ell[n]).key,t=a+' kulcs '+e+' ellen. ';
+   if(a>e){draw('🎉 '+t+'Tiéd a Gyula!','good');taskOk(root,'parb','nyer');}
+   else if(a===e){draw('🤝 '+t+'A párbaj is döntetlen, ezért a Gyula a pakli aljára kerül, és senki sem kapja meg.','');taskOk(root,'parb','dont');}
+   else draw('💥 '+t+'Ica néni vitte el a Gyulát.'+(a?'':' A különös történésen nincs kulcs, ezért 0 pontot ér.'),'bad');
+  });
+  uj();
+ },
+ quiz:[
+  {q:'Petőfi (alapérték 6) és Beni (alapérték 5) is 6 ponttal zár. Ki nyer?',o:['Petőfi','Beni','Párbaj dönt'],a:1,e:'Döntetlennél a kisebb alapérték nyer, tehát az 5-ös Beni.'},
+  {q:'A Gyula-hatás miatt a főhősöd +1 pontot kapott. Nagyobb lesz ettől az alapértéke a döntetlen eldöntésekor?',o:['Igen','Nem'],a:1,e:'Az alapérték mindig a kártya sarkában lévő szám, semmilyen hatás nem változtatja meg.'},
+  {q:'A harcban már felhasználtad mindkét lapodat, és párbajoznod kell. Letehetsz párbajlapot?',o:['Igen, a párbajlap nem számít bele a kettőbe','Nem, ilyenkor automatikusan veszítesz'],a:0,e:'A párbajlapot a kétlapos korláton felül használod.'},
+  {q:'A párbaj is döntetlen lett. Hová kerül a Gyula?',o:['A dobópakliba','A Gyula-pakli aljára','Mindkét párbajozó kap belőle felet'],a:1,e:'Senki sem győzte le, így később még előkerülhet.'}
+ ]});
+
+/* ---------- 9. Különös történések ---------- */
+var KTIPP={coach:'Válaszd azt, akiről azt gyanítod, hogy hatosa van, és tetesd le vele a leggyengébb főhősét!',idokapu:'Nézd meg, milyen főhősök vannak a dobópakliban, mielőtt kijátszod!',amulett:'A kieső játékosok még kijátszhatják a legfeljebb 2 lapjukat, de a kört már nem nyerhetik meg.',facebook:'Akkor jó, ha valaki éppen a harmadik Gyuláját vinné el. Utána te kezded a húzást.',gomb:'Hiába osztod te a lapokat, a végén mindenkinek pontosan 5 lapja lesz.',terv:'A segítőtársak a helyükön maradnak, így a mínuszosok most más főhőst gyengítenek.'};
+var KIGAZ=[
+ ['Akinek a főhőse az amulett miatt kiesett, az ebben a körben több lapot nem játszhat ki.',1,'Kijátszhat még legfeljebb 2 lapot a harc szabályai szerint. Nyerni viszont nem tud.'],
+ ['Ha két színből is van legalább két-két főhős, az amulett kijátszója dönti el, melyik szín marad.',0,'Pontosan. Érdemes olyankor kijátszani, amikor te is benne vagy az egyik párban.'],
+ ['A Facebook-képes lap után az kezdi a húzást, aki kijátszotta.',0,'Ilyenkor nincs győztes, ezért ő kezd.'],
+ ['A Varázsgömb kijátszója több lapot is megtarthat, mint a többiek.',1,'A végén mindenkinek 5 lapja lesz. Ő csak azt dönti el, ki melyiket kapja.'],
+ ['A Tébolyult gonosz terv a segítőtársakat is újraosztja.',1,'Csak a főhősöket kevered össze és osztod ki újra. A többi lap a helyén marad.'],
+ ['A The Gyula Life Coaching Experience a harc közben is kijátszható.',1,'A felső sávja szerint csak a főhős lerakása előtt.']
+];
+var AMT={gy:null,pl:[{n:'Te',hero:'petofi',h:[{id:'zsolt'}]},{n:'Ica néni',hero:'lud',h:[]},{n:'Ödön',hero:'mumus',h:[{id:'ungabungak'}]},{n:'Marika',hero:'macska',h:[]}]};
+add({id:'kulonos',group:'halado',no:9,icon:'🌪️',title:'Különös történések',
+ say:'Tizenhat olyan lap, amely után valaki mindig azt kérdezi: „Ezt most szabad?” Szabad. Rá van írva.',
+ body:function(){return ''+
+ '<div class="card"><h2>Hogyan működnek?</h2><p>Minden különös történés egyedi. A <b>felső sáv</b> megmondja, mikor játszhatod ki, a <b>szöveg</b> pedig, mit csinál. A harcban beleszámít a két lapodba.</p>'+
+ '<div class="grid3"><div class="mini"><h3>🦸 Főhősre hat?</h3><p>Tedd a <b>főhős mellé</b>.</p></div><div class="mini"><h3>🧯 Hatástalanít?</h3><p>Tedd <b>rá</b> arra a segítőtársra, amelyiket kikapcsol.</p></div><div class="mini"><h3>🔁 A játékmenetet módosítja?</h3><p>Tedd <b>magad elé</b>, és a kör végén dobd el, hacsak a kártya mást nem mond.</p></div></div></div>'+
+ '<div class="card"><h2>🎴 Hat ismert lap</h2><p>Fordítsd meg őket, és kapsz egy tippet is!</p>'+flipsH(['coach','idokapu','amulett','facebook','gomb','terv'].map(function(id){var c=kar(id);return {n:c.n,i:'<div class="em">'+c.e+'</div>',t:c.mikor,b:c.d+'<br><br>💡 '+KTIPP[id],c:'#2c2b33'};}))+
+ '<p class="muted">A pakliban 16 különös történés van. A többit játék közben fogod felfedezni: olvasd el a kártyát, és tedd, amit mond.</p></div>'+
+ '<div class="card"><h2>📿 Amulett a gyakorlatban</h2><p>Nálad van az Amulett. Négyen ültök az asztalnál, és Marika áll nyerésre. Melyik szín maradjon játékban?</p><div id="amJ"></div></div>'+
+ '<div class="card"><h2>🧐 Igaz vagy hamis?</h2>'+sorterH('kigaz',['Igaz','Hamis'],KIGAZ)+'</div>';},
+ mount:function(root){
+  flipsM(root,'flips');
+  var box=$('#amJ',root),T;
+  function uj(){T=masol(AMT);draw('Két lila és két piros főhős van játékban, tehát te választhatsz.','');}
+  function draw(m,c,v){
+   box.innerHTML='<div class="asztal">'+T.pl.map(function(_,i){return helyH(T,i,{pont:true,elso:v&&eredmeny(T).gy===i});}).join('')+'</div><div class="msg '+c+'" aria-live="polite">'+m+'</div><div class="row" style="margin-top:10px">'+(v?'':['l','p'].map(function(s){return '<button type="button" class="btn sm" data-s="'+s+'">📿 Maradjanak a '+SZIN[s][0]+' főhősök</button>';}).join(''))+'<button type="button" class="btn sm re">↺ Újrakezdés</button></div>';
+  }
+  box.addEventListener('click',function(e){
+   if(e.target.closest('.re')){uj();return;}
+   var b=e.target.closest('[data-s]'); if(!b) return; amulett(T,b.dataset.s);
+   if(b.dataset.s==='l'){draw('🎉 Ödön és Marika kiesett, a segítőtársaikkal együtt. Te 4 ponttal vezetsz Ica néni 3 pontja előtt. De vigyázz: a kiesettek még kijátszhatják a lapjaikat!','good',1);reward(2,$('.msg',box),'amulett');}
+   else draw('Hoppá! A saját főhősödet is kidobtad. Még kijátszhatsz lapokat, de ezt a kört már nem nyerheted meg.','bad',1);
+  });
+  uj(); sorterM(root,'kigaz',KIGAZ,'kigaz',2,'Remek! És ha egy lapnál elakadtok, mindig a kártya szövege dönt.');
+ },
+ quiz:[
+  {q:'Honnan tudod, mikor játszhatsz ki egy különös történést?',o:['Mindig csak a harcban lehet','A kártya felső sávjában olvasható','A győztes dönti el'],a:1,e:'Vannak lapok, amelyek a kör során bármikor jók, és van, amelyik csak a főhősök lerakása előtt.'},
+  {q:'Hová teszed azt a lapot, amelyik egy segítőtársat hatástalanít?',o:['A segítőtársra','Magam elé','Azonnal a dobópakliba'],a:0,e:'Így mindenki látja, hogy az a segítőtárs nem számít.'},
+  {q:'Kijátszottad a Facebook-képes lapot. Mi lesz a Gyulával?',o:['Te kapod meg','A Gyula-pakli aljára kerül','Ott marad a következő körre'],a:1,e:'A körnek nincs győztese, és te kezded a húzást.'},
+  {q:'Kijátszottad az Időkaput. Mit vehetsz vissza a dobópakliból?',o:['Bármilyen lapot','Egy főhőst','Egy Gyulát'],a:1,e:'Csak főhőst, és a kezedbe kerül, nem az asztalra.'}
+ ]});
+
+/* ---------- 10. Próbaparti ---------- */
+add({id:'proba',group:'halado',no:10,icon:'🥊',title:'Próbaparti a szomszédokkal',
+ say:'Ica néni és Ödön leültek melléd az asztalhoz. Egyikük sem ismer kegyelmet. Én a párkányról nézem, és nem súgok. Na jó, ha rám kattintasz, akkor igen.',
+ body:function(){return ''+
+ '<div class="card"><h2>Játssz végig egy partit!</h2><p>Aki elsőként gyűjt 3 azonos vagy 3 különböző színű Gyulát, az nyer.</p>'+taskH('pf',PF)+partiH('partiJ')+FAKE+
+ '<details class="more"><summary>Miben más ez, mint az asztalnál?</summary><ul class="clean"><li>Az asztalnál <b>nincs sorrend</b> a harcban, bárki bármikor letehet lapot. Itt a program körbekérdez mindenkit, amíg már senki sem akar lapot letenni.</li><li>A pontokat itt a program számolja. Kapcsold ki a mutatásukat, ha gyakorolni szeretnéd a fejszámolást.</li><li>A 16 különös történésből hat ismert. Ezekből itt kettő-kettő van, a maradék négy a füzetben név nélkül említett hatástalanító lap.</li><li>A felfordítás előtt kijátszott különös történést a program nem számolja bele a két lapodba, mert a füzet a felfedett főhősök <b>utáni</b> két lapról beszél.</li></ul></details></div>';},
+ mount:function(root){partiM(root,'partiJ');},
+ quiz:[
+  {q:'Ica néninek két piros Gyulája van, és egy piros Gyula került elő. A körben ő vezet. Mit tegyél?',o:['Minden eszközzel megakadályozom, hogy ő nyerjen','Tartogatom a lapjaimat a következő körre'],a:0,e:'Ha elviszi, vége a játéknak, és nem lesz következő kör. Mínuszos segítőtárs, amulett vagy a Facebook-képek: most minden jól jön.'},
+  {q:'6 pontod van, Ödönnek 4, Ica néninek 5, és van a kezedben két +2-es. Leteszed őket?',o:['Igen, minél több pont, annál jobb','Inkább megvárom, reagálnak-e a többiek'],a:1,e:'Amíg vezetsz, elég reagálnod. A megspórolt lapokat a következő körben is használhatod.'},
+  {q:'Ebben a körben biztosan nem nyerhetsz, és van két gyenge lapod. Mi a jó megoldás?',o:['Elégetem őket, és a kör végén újakat húzok','Megtartom őket, hátha jobbak lesznek'],a:0,e:'Az égetéssel frissíted a kezedet. Csak előbb nézd meg, nem lenne-e valaki más győzelme túl drága!'}
+ ]});
+
+/* ---------- Puska játék közben ---------- */
+/* amiről a füzet nem ír: [kérdés, javaslat] */
+var NYITOTT=[
+ ['Elfogyott a húzópakli. Mi történjen?','Keverjétek meg a dobópaklit, és legyen belőle új húzópakli. A legtöbb kártyajátékban így szokás.'],
+ ['Nem a játék elején, hanem egy későbbi körben nincs főhősöd. Ilyenkor is cserélhetsz?','A füzet a 3 lapos cserét az előkészületeknél írja le. Mivel minden körben kell főhős, érdemes később is így tenni.'],
+ ['A főhősök felfordítása előtt kijátszott különös történés beleszámít a két lapba?','A füzet a felfedett főhősök <b>utáni</b> két lapról beszél, tehát szó szerint véve nem.'],
+ ['Döntetlen lett a párbaj, ezért nincs győztes. Ki kezdi a húzást?','Kezdje az, aki az előző kört nyerte.'],
+ ['Hárman párbajoztok, és ketten holtversenyben nyertek. Kié a Gyula?','Vegyétek döntetlennek: a Gyula menjen a pakli aljára.']
+];
+add({id:'asztal',group:'asztal',no:'📋',icon:'📋',title:'Puska az asztalhoz',
+ say:'Ezt a lapot nyisd meg, amikor élesben játszotok. Nem csalás. A csalás az, amit Ödön csinál.',
+ body:function(){return ''+
+ '<div class="card"><h2>🔁 Egy kör</h2><div class="tw"><table class="tb fazt"><tbody>'+
+ [['1. Gyula','Fordítsátok fel a legfelső Gyulát. Nézzétek meg a színét és a hatását.'],['2. Főhősök','Mindenki titokban letesz egyet, aztán egyszerre felfordítjátok. Nincs főhősöd? Dobj el 3 lapot, húzz 3 újat, és ismételd, amíg nem lesz.'],['3. Harc','Fejenként legfeljebb <b>2 lap</b>: segítőtárs bárki mellé, különös történés vagy égetés. Nincs sorrend. Ha mindenki vár, számoljatok vissza háromtól.'],['4. Pontszámítás','Innentől nincs több lap. A legmagasabb pontszám viszi a Gyulát. A kijátszott lapok a dobópakliba kerülnek, és mindenki 5 lapra húz. A győztes kezdi, az óramutató járásával ellentétesen.']].map(function(x){return '<tr><td style="white-space:nowrap">'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
+ '<div class="grid2 ket"><div class="card"><h2>🧮 Végső pontszám</h2><ol class="steps"><li>A főhős <b>alapértéke</b></li><li>+/− a mellette lévő <b>segítőtársak</b></li><li>+1 <b>szín hatás</b>, ha van jele, és van mellette azonos színű segítőtárs (csak egyszer)</li><li>+/− <b>extra hatások</b>: ha a buborékban lévő lap bárhol játékban van, a buborék <b>viselője</b> változik</li><li>+/− <b>Gyula-hatás</b>: a Gyula alján <b>látható</b> főhős változik</li></ol></div>'+
+ '<div class="card"><h2>⚖️ Döntetlen</h2><ol class="steps"><li>A <b>kisebb alapérték</b> nyer.</li><li>Az is egyforma? <b>Párbaj:</b> egy-egy lap a kézből, a több <b>kulcs</b> nyer.</li><li>Az is egyforma? A Gyula a pakli <b>aljára</b> kerül.</li></ol><h2 style="font-size:19px;margin-top:18px">🏆 Győzelem</h2><p>'+gyk('ppp')+' &nbsp; '+gyk('pfz')+'</p><p>3 azonos vagy 3 különböző szín. A nemzeti '+gyM('n')+' bármelyik színt pótolja.</p></div></div>'+
+ '<div class="card"><h2>🧠 Amit a legtöbben elfelejtenek</h2><ul class="clean"><li>Az <b>égetés</b> is beleszámít a két lapba.</li><li>A <b>rózsaszín</b> segítőtárs a <b>piros</b> főhős párja.</li><li>A segítőtársad buborékja és a jelenléte is számít: nézd meg, kinek a lapján szerepel!</li><li>Két azonos színű Gyula és egy eltérő <b>nem</b> győzelem.</li><li>A <b>párbajlap</b> nem számít bele a két lapba.</li><li>Az amulett miatt <b>kieső</b> játékos is kijátszhatja még a lapjait.</li></ul></div>'+
+ '<div class="card"><h2>🤷 Amiről a füzet nem ír</h2><p>Ezekben a helyzetekben egyezzetek meg előre! A javaslat csak javaslat, nem hivatalos szabály.</p>'+NYITOTT.map(function(x){return '<details class="more"><summary>'+x[0]+'</summary><p><b>Javaslat:</b> '+x[1]+'</p></details>';}).join('')+'</div>'+
+ '<div class="card"><h2>💡 Taktikai tanácsok</h2><ol class="steps"><li><b>Figyeld a mások gyűjteményét!</b> Akinek két Gyulája van, annak gyakran egyetlen szín is elég.</li><li><b>Reagálj, ne kezdj!</b> Aki utolsóként tesz le lapot, az tudja, pontosan mennyi kell.</li><li><b>A hármas nem szemét.</b> Döntetlennél ő nyer, és rá nem pazarolnak mínuszost.</li><li><b>Tarts meg egy sokkulcsos lapot</b>, ha párbajra számítasz.</li><li><b>Égess bátran</b>, ha a kör elveszett. Így jobb lapokkal kezded a következőt.</li><li><b>Beszélj sokat!</b> Blöffölni ér, és a többiek zavarba jönnek tőle.</li></ol></div>';}
+});
+
+/* ---------- Kártyatár ---------- */
+function igazi(t){return Object.keys(K).filter(function(id){return K[id].t===t&&!K[id].p;});}
+function tarSor(t){return '<div class="hand">'+igazi(t).map(function(id){return cardH(K[id],'','st','div');}).join('')+'</div>';}
+add({id:'kartyatar',group:'asztal',no:'🗃️',icon:'🗃️',title:'Kártyatár',
+ say:'Ezeket a lapokat biztosan ismerem. A többit játék közben fogod meglátni, én pedig a vállad fölött.',
+ body:function(){return ''+
+ '<div class="card"><h2>📊 Mi van a pakliban?</h2><div class="tw"><table class="tb"><thead><tr><th>Lap</th><th>Darab</th><th>Miből áll?</th></tr></thead><tbody>'+
+ [['🦸 Főhős',32,'4 színben 8-8 lap: 3, 3, 4, 4, 5, 5, 6, 6'],['🤝 Segítőtárs',24,'4 színben 6-6 lap: +2, +2, +1, +1, −1, −2'],['🌪️ Különös történés',16,'egyedi hatások'],['💛 Gyula',28,'8 piros, 8 fehér, 8 zöld, 4 nemzeti']].map(function(x){return '<tr><td>'+x[0]+'</td><td><b>'+x[1]+'</b></td><td>'+x[2]+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
+ '<div class="card"><h2>🦸 Főhősök</h2>'+tarSor('f')+'</div><div class="card"><h2>🤝 Segítőtársak</h2>'+tarSor('s')+'</div><div class="card"><h2>🌪️ Különös történések</h2>'+tarSor('k')+'</div>'+
+ '<div class="card"><h2>💛 Gyulák</h2><div class="hand">'+Object.keys(GY).filter(function(id){return !GY[id].p;}).map(function(id){return gyH(id);}).join('')+'</div></div>'+
+ '<div class="tip blue">Itt csak a beszkennelt mintán, a szabályfüzetben és a korutrajz.hu oldalán látható lapok szerepelnek, a rajzok helyett jelképekkel. Ha egy buborékban olyan alak van, akinek a neve nem ismert, akkor becenevet kapott: ilyen például a Koronás vagy a Kardigános.</div>';}
+});
+/* ===================== Vizsga =====================
+   ch: ezekből a fejezetekből egyenlő arányban jön kérdés; x: pluszkérdések (c = fejezet). */
+var EXAMS={
+ vizsga:{g:'halado',ch:['bevezeto','lapok','gyulak','elokeszulet','kor','harc','pontozas','dontetlen','kulonos','proba'],back:['bevezeto','Vissza az elejére'],lead:'10 kérdés, minden fejezetből egy. Kérdésenként egy próbálkozásod van.',
+  say:'Elérkezett a nagy nap. Tíz kérdés, súgás nélkül. Én addig a másik irányba nézek. Mondjuk arra is látok.',
+  rank:[['👑','Gyulatudor','Hibátlan! Mostantól te döntöd el a vitákat az asztalnál.'],['🏆','Körzeti Gyulaszakértő','Majdnem tökéletes. A szomszédok már rettegnek.'],['🗝️','Kapualji blöffmester','Jó úton jársz! Egy kis ismétlés, és kész vagy a partira.'],['🥨','Lelkes morzsagyűjtő','Semmi baj, én is így kezdtem. Nézd át újra a fejezeteket!']],
+  x:[
+   {c:'bevezeto',q:'Melyik pakliba való Gyula édesapja?',o:['A Gyula-pakliba','A húzópakliba'],a:1,e:'Ő egy kék főhős, 6-os alapértékkel.'},
+   {c:'lapok',q:'Milyen alapértékei lehetnek a főhősöknek?',o:['1-től 6-ig','3-tól 6-ig','2-től 5-ig'],a:1,e:'Minden színben két 3-as, két 4-es, két 5-ös és két 6-os van.'},
+   {c:'lapok',q:'Mit jelent a szín hatás jele egy főhősön?',o:['+1 pont, ha van mellette azonos színű segítőtárs','+1 pont minden azonos színű főhősért','A főhős színét bármikor megváltoztathatod'],a:0,e:'És ez körönként csak egyszer jár, akárhány ilyen segítőtárs van mellette.'},
+   {c:'gyulak',q:'Két nemzeti Gyulád van. Mi kell a győzelemhez?',o:['Még egy nemzeti','Bármilyen harmadik Gyula','Még két azonos színű'],a:1,e:'A két nemzeti bármelyik színhez alkalmazkodik.'},
+   {c:'gyulak',q:'Hány nemzeti Gyula van a pakliban?',o:['4','8','1'],a:0,e:'4 nemzeti, a másik három színből pedig 8-8.'},
+   {c:'elokeszulet',q:'Hány lapot dobsz el, ha nincs főhős a kezedben?',o:['Egyet','Hármat','Mindet'],a:1,e:'Három tetszőlegest, és hármat húzol helyettük. Szükség esetén újra.'},
+   {c:'kor',q:'Milyen irányban halad a húzás a kör végén?',o:['Az óramutató járásával megegyezően','Az óramutató járásával ellentétesen'],a:1,e:'A győztes kezdi, utána a jobb kezénél ülő szomszédja jön.'},
+   {c:'kor',q:'Hány lap legyen a kezedben a kör végi húzás után?',o:['5','7','Annyi, ahányat kijátszottál'],a:0,e:'Mindig ötre húzod fel a kezedet.'},
+   {c:'harc',q:'Meddig játszhattok ki lapokat?',o:['A pontszámítás megkezdéséig','A pontszámítás végéig','Amíg a győztes el nem veszi a Gyulát'],a:0,e:'Ha elkezdtetek számolni, különös történést sem lehet kijátszani.'},
+   {c:'harc',q:'Mi történik, ha senki sem tesz le további lapot?',o:['A kör érvénytelen','A harc a lerakott főhősökkel dől el','Mindenki húz egy lapot'],a:1,e:'Az alapértékek mellett ilyenkor is számítanak az érvényes hatások.'},
+   {c:'pontozas',q:'Bajusz úrfi (+2) Beni mellett áll, és Gyula édesapja is játékban van. Mennyit ad Bajusz úrfi Beninek?',o:['+2-t','+1-et','−1-et'],a:1,e:'A buborékja miatt 1-gyel kevesebbet ér: +2 − 1 = +1.'},
+   {c:'pontozas',q:'Kit érint a Gyula-hatás?',o:['A Gyula alján látható főhőst, ha játékban van','Mindenkit','Azt, aki legutóbb Gyulát nyert'],a:0,e:'Csak abban a körben, amikor az a Gyula van soron.'},
+   {c:'dontetlen',q:'Mi dönt a párbajban?',o:['A főhős alapértéke','A letett lapon lévő kulcsok száma','A segítőtárs módosító értéke'],a:1,e:'A legtöbb eddig látott kulcs egy lapon öt, például Petőfi Sándoron.'},
+   {c:'dontetlen',q:'Döntetlennél melyik főhős nyer?',o:['Amelyiknek kisebb az alapértéke','Amelyiknek nagyobb az alapértéke'],a:0,e:'Ha az is egyforma, jöhet a párbaj.'},
+   {c:'kulonos',q:'Az amulett miatt kiestél. Megnyerheted még ezt a kört?',o:['Igen, ha leteszel egy új főhőst','Nem, de legfeljebb 2 lapot még kijátszhatsz'],a:1,e:'Keresztbe tenni még tudsz a többieknek.'},
+   {c:'kulonos',q:'Mit oszt újra a Tébolyult gonosz terv?',o:['A lerakott főhősöket','A kézben lévő lapokat','A megszerzett Gyulákat'],a:0,e:'Összekevered és véletlenszerűen kiosztod őket. A segítőtársak a helyükön maradnak.'}
+  ]}
+};
+Object.keys(EXAMS).forEach(function(id){var X=EXAMS[id];add({id:id,group:X.g,exam:true,no:'🎓',icon:'🎓',title:'Vizsga',color:'#8a5a1c',say:X.say,
+ body:function(){return '<div class="card" id="exam"></div>';},
+ mount:function(root){
+  var box=$('#exam',root), Q=[], i=0, score=0, res=[], N=10;
+  function best(v){if(v!=null)st.exb[id]=v;return st.exb[id];}
+  function of(c){return (byId(c).quiz||[]).concat(X.x.filter(function(q){return q.c===c;})).map(function(q){return {c:c,q:q.q,o:q.o,a:q.a,e:q.e};});}
+  function draw(){
+    if(!X.ch.length){var p=[];CH.forEach(function(c){if(c.group===X.g&&c.quiz)p=p.concat(c.quiz);});return shuffle(p.concat(X.x)).slice(0,10);}
+    var ch=X.ch,per=Math.floor(10/ch.length),out=[],rest=[];
+    ch.forEach(function(c){var l=shuffle(of(c));out=out.concat(l.slice(0,per));rest=rest.concat(l.slice(per));});
+    return shuffle(out.concat(shuffle(rest).slice(0,Math.max(0,10-out.length))));
+  }
+  function tag(q){if(!q.c)return '';var h=byId(q.c);return '<div><span class="chip">'+h.icon+' <b>'+h.title+'</b></span></div>';}
+  function intro(){box.innerHTML='<h2>🎓 Készen állsz?</h2><p>'+X.lead+' Ha legalább 7 válaszod helyes, levizsgáztál. Minden új egyéni csúcsod perecet ér.</p>'+(best()!=null?'<p>Eddigi legjobb eredményed: <b>'+best()+' / 10</b></p>':'')+'<button type="button" class="btn primary" id="estart">Indulhat a vizsga!</button>';
+    $('#estart',box).addEventListener('click',start);}
+  function start(){Q=draw().map(function(q){var idx=shuffle(q.o.map(function(_,j){return j;}));return {c:q.c,q:q.q,o:idx.map(function(j){return q.o[j];}),a:idx.indexOf(q.a),e:q.e};});N=Q.length;i=0;score=0;res=[];mutat();}
+  function dots(){return '<div class="edots">'+Q.map(function(_,k){return '<i class="'+(k<res.length?(res[k]?'r':'w'):(k===i?'c':''))+'"></i>';}).join('')+'</div>';}
+  function mutat(){var q=Q[i];box.innerHTML='<h2>'+(i+1)+'. kérdés / '+N+'</h2>'+dots()+tag(q)+'<p class="exam-q">'+q.q+'</p><div class="opts">'+q.o.map(function(o,j){return '<button type="button" class="opt" data-j="'+j+'">'+o+'</button>';}).join('')+'</div><div class="qexp" hidden></div><div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="enext" hidden>'+(i<N-1?'Következő →':'Eredmény 🏁')+'</button></div>';
+    $('.opts',box).addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||res.length>i)return;var j=+b.dataset.j,ok=j===q.a;res.push(ok);if(ok)score++;
+      $$('.opt',box).forEach(function(x,k){x.disabled=true;if(k===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+      var ex=$('.qexp',box);ex.hidden=false;ex.innerHTML=(ok?'✅ Helyes! ':'❌ Nem talált. A helyes válasz: <b>'+q.o[q.a]+'</b>. ')+(q.e||'');$('#enext',box).hidden=false;$('#enext',box).focus();});
+    $('#enext',box).addEventListener('click',function(){i++;if(i<N)mutat();else end();});}
+  function end(){
+    var rank=X.rank[score>=10?0:score>=8?1:score>=5?2:3];
+    var old=best(),gain=Math.max(0,score-(old||0)); if(old==null||score>old) best(score);
+    if(score>=7) st.done[id]=1;
+    save();
+    box.innerHTML='<h2>🏁 Vége a vizsgának!</h2>'+dots()+'<div class="rank pop">'+rank[0]+' '+rank[1]+'</div><p style="text-align:center;font-size:20px"><b>'+score+' / '+N+'</b> helyes válasz</p><p style="text-align:center">'+rank[2]+'</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" id="eagain">↺ Újra</button><a class="btn" href="#'+X.back[0]+'">'+X.back[1]+'</a></div>';
+    if(gain) reward(gain,$('.rank',box)); else hud();
+    if(score>=7) confetti(90);
+    $('#eagain',box).addEventListener('click',start);
+  }
+  intro();
+ }});});
+
+/* a menü csoportjai, ebben a sorrendben */
+var GROUPS=[['alap','Alapok'],['halado','Harc és pontozás'],['asztal','Játék közben']],GNAME={},GORDER={};
+GROUPS.forEach(function(g,i){GNAME[g[0]]=g[1];GORDER[g[0]]=i;});
+CH=CH.map(function(c,i){return [c,i];}).sort(function(a,b){return GORDER[a[0].group]-GORDER[b[0].group]||a[1]-b[1];}).map(function(x){return x[0];});
+/* ===================== Kvíz ===================== */
+function quizHTML(ch){
+  return '<section class="card quiz"><h2>'+PEREC+' Gyulapróba</h2><p class="muted">Minden elsőre eltalált válasz egy perecet ér. Ha minden kérdést megoldottál, teljesítetted a fejezetet.</p>'+
+  ch.quiz.map(function(q,i){var solved=st.ans[ch.id+':'+i];return '<div class="q'+(solved?' solved':'')+'" data-i="'+i+'"><p class="qt"><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts">'+shuffle(q.o.map(function(_,j){return j;})).map(function(j){return '<button type="button" class="opt'+(solved&&j===q.a?' right':'')+'" data-j="'+j+'"'+(solved?' disabled':'')+'>'+q.o[j]+'</button>';}).join('')+'</div><div class="qexp"'+(solved?'':' hidden')+'>'+(solved?'✅ '+(q.e||'Pontosan!'):'')+'</div></div>';}).join('')+
+  '<div class="qdone"'+(st.done[ch.id]?'':' hidden')+'>🎉 <b>Fejezet teljesítve!</b> Tódor tapsolna, ha nem repülne el tőle.</div></section>';
+}
+function mountQuiz(root,ch){
+  $$('.q',root).forEach(function(qe){
+    var i=+qe.dataset.i,q=ch.quiz[i],key=ch.id+':'+i,missed=false;
+    qe.addEventListener('click',function(e){
+      var b=e.target.closest('.opt'); if(!b||qe.classList.contains('solved')) return;
+      var j=+b.dataset.j, ex=$('.qexp',qe);
+      if(j===q.a){
+        b.classList.add('right'); restart(b,'pop'); qe.classList.add('solved'); $$('.opt',qe).forEach(function(x){x.disabled=true;});
+        ex.hidden=false; ex.innerHTML='✅ '+(q.e||'Pontosan!');
+        st.ans[key]=missed?1:2; save(); if(!missed) reward(1,b);
+        var all=ch.quiz.every(function(_,k){return st.ans[ch.id+':'+k];});
+        if(all&&!st.done[ch.id]){st.done[ch.id]=1;save();hud();var d=$('.qdone',root);d.hidden=false;restart(d,'pop');confetti();reward(2,d,'done:'+ch.id);
+          say(root,'Fejezet kipipálva! ✔ '+($('.pager .btn.primary',root)?'Mehetünk tovább? A lap alján találod a következőt.':'Ez volt az utolsó fejezet. Mostantól te magyarázod a szabályt a többieknek!'));}
+      } else {
+        missed=true; b.disabled=true; restart(b,'wrong'); ex.hidden=false; ex.innerHTML='🙈 '+(q.w||pick(WRONG));
+      }
+    });
+  });
+}
+
+/* ===================== Navigáció ===================== */
+/* a kvíz nélküli fejezetet a „vegez” nevű feladata teljesíti */
+function kesz(c){return c.vegez?!!st.tasks[c.vegez]:!!st.done[c.id];}
+function hud(bump){
+  $('#kN').textContent=st.k;
+  var l=CH.filter(function(c){return c.quiz||c.vegez;}),d=l.filter(kesz).length;
+  $('#progBar').style.width=(d/l.length*100)+'%'; $('#progTxt').textContent=d+' / '+l.length+' fejezet';
+  if(bump) restart($('#kBox'),'bump');
+  $$('.side a').forEach(function(a){a.classList.toggle('done',kesz(byId(a.dataset.id)));});
+}
+function buildNav(){
+  $('#side').innerHTML=GROUPS.map(function(g){return '<div class="grp"><h4>'+g[1]+'</h4>'+CH.filter(function(c){return c.group===g[0];}).map(function(c){
+    return '<a href="#'+c.id+'" data-id="'+c.id+'" style="--accent:'+(c.color||'var(--fo)')+'"><span class="num">'+c.no+'</span><span>'+c.title+'</span></a>';}).join('')+'</div>';}).join('');
+}
+function show(ch){
+  var main=$('#main'), idx=CH.indexOf(ch), prev=CH[idx-1], next=CH[idx+1];
+  main.style.setProperty('--accent',ch.color||'var(--fo)');
+  var kicker=GNAME[ch.group]+(ch.exam||ch.group==='asztal'?'':' · '+ch.no+'. fejezet');
+  main.innerHTML='<article class="chapter"><div class="kicker">'+kicker+'</div><h1><span class="h-ico">'+ch.icon+'</span>'+ch.title+'</h1>'+
+   (ch.say?narr(ch.say):'')+ch.body()+(ch.quiz?quizHTML(ch):'')+
+   '<nav class="pager" aria-label="Lapozás">'+(prev?'<a class="btn" href="#'+prev.id+'">← '+prev.title+'</a>':'<span></span>')+(next?'<a class="btn primary" href="#'+next.id+'">'+next.title+' →</a>':'')+'</nav></article>';
+  $$('.side a').forEach(function(a){var on=a.dataset.id===ch.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  mountNarr(main); buborek('');
+  if(ch.mount) ch.mount(main); if(ch.quiz) mountQuiz(main,ch);
+  document.title=ch.title+' · Mindenki Gyula ellen – Gyulatan';
+  window.scrollTo(0,0);
+  var on=$('.side a.on'); if(on&&window.innerWidth<900){var nav=$('#side');nav.scrollLeft=on.offsetLeft-nav.clientWidth/2+on.clientWidth/2;}
+}
+function route(){show(byId(decodeURIComponent(location.hash.slice(1)))||CH[0]);}
+
+/* ===================== Fogalomtár ===================== ['Fogalom','Magyarázat'], magától ábécérendbe áll */
+var GLOSS=[
+ ['Alapérték','A főhős sarkában lévő szám, 3 és 6 között. Semmilyen hatás nem változtatja meg, és döntetlennél a kisebb nyer.'],
+ ['Amulett','Különös történés. Ha van legalább két azonos színű főhős játékban, csak ők maradnak. A kiesettek még kijátszhatják a lapjaikat, de nem nyerhetnek.'],
+ ['Blöff','Bármit mondhatsz a lapjaidról, akár igaz, akár nem. A játék része.'],
+ ['Buborék','Kis kör egy arccal és egy számmal a kártyán. A húzópakli lapjain a buborék viselője módosul, a Gyulákon pedig az ábrázolt főhős.'],
+ ['Dobópakli','Ide kerülnek a kijátszott, az elégetett és a párbajban letett lapok. A húzópakli mellett van a helye.'],
+ ['Döntetlen','Ha többen is a legmagasabb végső pontszámon állnak: a kisebb alapérték nyer, ha az is egyforma, párbaj következik.'],
+ ['Égetés','Kijátszás helyett eldobsz egy lapot a kezedből. Beleszámít a két lapodba, és a kör végén újat húzol helyette.'],
+ ['Extra hatás','Ha a buborékban látható lap bárhol játékban van, a buborékot viselő lap értéke ennyivel módosul a pontszámításkor.'],
+ ['Főhős','Ő harcol helyetted a Gyuláért. Körönként egyet teszel le. 32 van belőle, négy színben.'],
+ ['Gyula','Őt kell legyőzni. Aki 3 azonos vagy 3 különböző színűt gyűjt, megnyeri a játékot. 28 van belőle.'],
+ ['Gyula-hatás','A felfedett Gyula alján látható főhősök ebben a körben +1 vagy −1 pontot kapnak. Az alapértéküket nem változtatja meg.'],
+ ['Gyula-pakli','A 28 Gyula paklija. Ha senki sem győzi le a Gyulát, a lap ennek az aljára kerül.'],
+ ['Harc','A kör harmadik lépése. Fejenként legfeljebb 2 további lapot használhattok fel, kötött sorrend nélkül.'],
+ ['Hatástalanító','Olyan különös történés, amelyet egy segítőtársra teszel rá, és kikapcsolja.'],
+ ['Húzópakli','72 lap: 32 főhős, 24 segítőtárs és 16 különös történés.'],
+ ['Játékban van','Minden lerakott főhős és mellé tett segítőtárs, bármelyik játékosnál. Az elégetett lap nincs játékban.'],
+ ['Kör','Gyula felfedése, főhősök kijátszása, harc, pontszámítás. A végén mindenki 5 lapra húz.'],
+ ['Kulcs','A kártya jobb felső sarkában lévő jel. Ennyi a lap párbajértéke.'],
+ ['Különös történés','Egyedi hatású lap. A felső sávja írja, mikor játszható ki. 16 van belőle.'],
+ ['Módosító érték','A segítőtárs száma: +2, +1, −1 vagy −2. Annak a főhősnek a pontszámát változtatja, amelyik mellett áll.'],
+ ['Nemzeti Gyula','Bármelyik színnek megfelel. 4 van belőle. Egy nemzeti mellé bármelyik két másik Gyula elég a győzelemhez.'],
+ ['Párbaj','Azonos pontszám és azonos alapérték esetén: egy-egy lap a kézből, egyszerre felfordítva. A több kulcs nyer.'],
+ ['Párbajérték','A lapon lévő kulcsok száma, legfeljebb 5. Ha nincs rajta kulcs, 0.'],
+ ['Segítőtárs','Bármelyik főhős mellé leteheted a harcban. 24 van belőle: 16 pluszos és 8 mínuszos.'],
+ ['Szín hatás','+1 pont annak a főhősnek, amelyiken rajta van a két kártyát ábrázoló jel, ha áll mellette azonos színű segítőtárs. Körönként egyszer jár.'],
+ ['Végső pontszám','Alapérték, segítőtársak, szín hatás, extra hatások és Gyula-hatás együtt. A legmagasabb nyeri a kört.'],
+ ['Visszaszámlálás','Ha a harcban mindenki a másikra vár, számoljatok vissza háromtól. Ha közben nem történik semmi, jön a pontszámítás.']
+];
+function glossary(){
+  function key(g){return g[0].replace(/^az?\s+/i,'');}
+  GLOSS.sort(function(x,y){return key(x).localeCompare(key(y),'hu');});
+  var d=$('#gloss'), body=$('#glossBody'), inp=$('#glossSearch');
+  function fill(){var f=(inp.value||'').toLowerCase();
+   body.innerHTML=GLOSS.filter(function(g){return !f||g.join(' ').toLowerCase().indexOf(f)>=0;}).map(function(g){return '<tr><td><b>'+g[0]+'</b></td><td>'+g[1]+'</td></tr>';}).join('')||'<tr><td colspan="2">Nincs találat. Tódor a párkányon is megnézte.</td></tr>';}
+  inp.addEventListener('input',fill);
+  $('#glossBtn').addEventListener('click',function(){fill();if(d.showModal)d.showModal();else d.setAttribute('open','');inp.focus();});
+  $('#glossClose').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+}
+
+
+/* ===================== Indítás ===================== */
+buildNav(); hud(); glossary();
+$('#resetBtn').addEventListener('click',function(){if(confirm('Biztosan törlöd a haladásodat és a pereceidet?')){st=fresh();save();buildNav();hud();route();}});
+window.addEventListener('hashchange',route);
+/* a gyakorlatok minden lépésnél újrarajzolják magukat: billentyűzetes kattintás (detail: 0) után a fókusz maradjon a gyakorlatban */
+$('#main').addEventListener('click',function(e){
+  if(e.detail||document.activeElement!==document.body) return;
+  var b=e.composedPath().filter(function(x){return x.id&&x.isConnected;})[0]; if(!b||b.id==='main') return;
+  var c; ['.pickme .btn','.btn.primary:not(:disabled)','.kt[data-k]:not(:disabled)','button:not(:disabled)'].some(function(s){return c=$(s,b);}); if(c) c.focus({preventScroll:true});
+});
+route();
+})();
+</script>
+</body>
+</html>
