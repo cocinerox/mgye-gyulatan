@@ -1036,7 +1036,7 @@ var MELYIK=[
 add({id:'bevezeto',group:'alap',no:1,icon:'🎭',title:'Üdv a Gyulatanon!',
  say:'Szervusztok! Tódor vagyok, galamb. A párkányról mindenkinek belelátok a lapjaiba, úgyhogy rengeteg partit néztem végig. Beszélni nem szoktam róluk, de a szabályt szívesen elmagyarázom. <i>(Ha rám kattintasz, mondok egy tippet.)</i>',
  body:function(){return ''+
- '<div class="card"><h2>Miről szól a játék?</h2>'+
+ '<div class="card"><h2>Miről szól a játék?</h2><p><b>👥 3–5 játékos</b> &nbsp;·&nbsp; <b>🎂 16 éves kortól</b></p>'+
  '<p>A <b>Mindenki Gyula ellen</b> blöffölős kártyajáték. Minden körben felbukkan egy Gyula, és mindenki le akarja győzni. A legtöbb pontot elérő főhős viszi el, de közben a többiek segítőtársakkal és különös történésekkel keresztbe tesznek neked. Te is nekik.</p>'+
  '<div class="grid2"><div class="mini"><h3>🏆 Így nyersz meg egy kört</h3><p>Leteszel egy <b>főhőst</b>, és eléred, hogy a kör végén neki legyen a <b>legmagasabb végső pontszáma</b>. Ekkor magad elé teszed a legyőzött Gyulát.</p></div>'+
  '<div class="mini"><h3>👑 Így nyered meg a játékot</h3><p>Elsőként gyűjtesz össze <b>3 azonos</b> vagy <b>3 különböző színű</b> Gyulát.</p></div></div>'+
@@ -1266,7 +1266,7 @@ add({id:'harc',group:'halado',no:6,icon:'⚔️',title:'A harc',
  '<div class="tip red"><b>Ami az asztalon van, az ott marad.</b> A kijátszott lapot nem veheted vissza, és ki sem cserélheted. Előbb számolj, aztán csapd le!</div>'+
  '<div class="tip blue"><b>Mindenki a másikra vár?</b> Kezdjetek el visszaszámolni háromtól. Ha közben senki sem tesz le lapot, jöhet a pontszámítás.</div></div>'+
  '<div class="card"><h2>🚦 Ér vagy nem ér?</h2>'+sorterH('ernemer',['✅ Ér','🚫 Nem ér'],ERNEMER)+'</div>'+
- '<div class="card"><h2>🧩 Döntsd el a harcot!</h2><p>Három helyzet, igazi kártyákkal. Kattints egy lapra, aztán arra a főhősre, amelyik mellé teszed!</p>'+fejtoroH('fejt1')+'</div>';},
+ '<div class="card"><h2>🧩 Döntsd el a harcot!</h2><p>Három helyzet, igazi kártyákkal. Kattints egy lapra, aztán arra a főhősre, amelyik mellé teszed!</p><p class="muted">A játékhoz legalább hárman kelltek. Ahol itt csak két főhőst látsz, ott az áttekinthetőség kedvéért hagytuk ki a többieket.</p>'+fejtoroH('fejt1')+'</div>';},
  mount:function(root){sorterM(root,'ernemer',ERNEMER,'ernemer',2);fejtoroM(root,'fejt1',FEJT1,'fejt1','Három helyzet, három győzelem. Ica néni már érdeklődik, ki tanított.');},
  quiz:[
   {q:'Elégettél egy lapot. Hány segítőtársat tehetsz még le ebben a körben?',o:['Egyet sem','Legfeljebb egyet','Legfeljebb kettőt'],a:1,e:'Az égetés is beleszámít a két lapba, tehát már csak egy lehetőséged maradt.'},
@@ -1313,7 +1313,7 @@ add({id:'pontozas',group:'halado',no:7,icon:'🧮',title:'Pontszámítás',
  '<li><b>Extra hatások.</b> Megnézed a főhős és a mellette lévő segítőtársak buborékját. Ha a buborékban lévő lap <b>bárhol az asztalon</b> játékban van, a buborékot viselő lap értéke módosul.</li>'+
  '<li><b>Gyula-hatás.</b> Ha a főhősöd látható a Gyula alján, hozzáadod vagy levonod az ott lévő számot.</li></ol>'+
  '<div class="tip"><b>A hatás nem törli a módosító értéket.</b> Fradista fazon a −2-jét annak a főhősnek adja, amelyik mellett áll. Benitől pedig ezen felül elvesz 1 pontot, akárhol is áll.</div></div>'+
- '<div class="card"><h2>🧾 Számoljuk végig együtt!</h2><p>Te Benit tetted le Bajusz úrfival, Ica néni pedig Gyula édesapját. Mellé valaki odatette Fradista fazont.</p><div id="peldaJ"></div></div>'+
+ '<div class="card"><h2>🧾 Számoljuk végig együtt!</h2><p>Te Benit tetted le Bajusz úrfival, Ica néni pedig Gyula édesapját. Mellé valaki odatette Fradista fazont. A többi játékos most kimarad a példából.</p><div id="peldaJ"></div></div>'+
  '<div class="card"><h2>🫧 Kinek a pontja változik?</h2><p>A buborék mást jelent a húzópakli lapjain, mint a Gyulákon. Ezt keverik össze a legtöbben!</p>'+sorterH('kie',['Akinek a lapján a buborék van','Akit a buborék ábrázol'],KIE)+'</div>'+
  '<div class="card"><h2>🎯 Mennyi a vége?</h2><p>Véletlen asztalok igazi lapokból. Mennyi a <b>kiemelt</b> főhős végső pontszáma?</p>'+taskH('szam',[['1','Számolj ki egyet hibátlanul!'],['3','Legyen meg 3 helyes!'],['6','Legyen meg 6 helyes!']])+'<div id="szamJ"></div></div>'+
  '<div class="card"><h2>🧩 Használd ki a buborékokat!</h2>'+fejtoroH('fejt2')+'</div>';},
@@ -1471,7 +1471,7 @@ var NYITOTT=[
 add({id:'asztal',group:'asztal',no:'📋',icon:'📋',title:'Puska az asztalhoz',
  say:'Ezt a lapot nyisd meg, amikor élesben játszotok. Nem csalás. A csalás az, amit Ödön csinál.',
  body:function(){return ''+
- '<div class="card"><h2>🔁 Egy kör</h2><div class="tw"><table class="tb fazt"><tbody>'+
+ '<div class="card"><h2>🔁 Egy kör</h2><p><b>👥 3–5 játékos</b>, 16 éves kortól. Kezdéskor mindenki 5 lapot kap, és legalább egy főhősre szüksége van.</p><div class="tw"><table class="tb fazt"><tbody>'+
  [['1. Gyula','Fordítsátok fel a legfelső Gyulát. Nézzétek meg a színét és a hatását.'],['2. Főhősök','Mindenki titokban letesz egyet, aztán egyszerre felfordítjátok. Nincs főhősöd? Dobj el 3 lapot, húzz 3 újat, és ismételd, amíg nem lesz.'],['3. Harc','Fejenként legfeljebb <b>2 lap</b>: segítőtárs bárki mellé, különös történés vagy égetés. Nincs sorrend. Ha mindenki vár, számoljatok vissza háromtól.'],['4. Pontszámítás','Innentől nincs több lap. A legmagasabb pontszám viszi a Gyulát. A kijátszott lapok a dobópakliba kerülnek, és mindenki 5 lapra húz. A győztes kezdi, az óramutató járásával ellentétesen.']].map(function(x){return '<tr><td style="white-space:nowrap">'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
  '<div class="grid2 ket"><div class="card"><h2>🧮 Végső pontszám</h2><ol class="steps"><li>A főhős <b>alapértéke</b></li><li>+/− a mellette lévő <b>segítőtársak</b></li><li>+1 <b>szín hatás</b>, ha van jele, és van mellette azonos színű segítőtárs (csak egyszer)</li><li>+/− <b>extra hatások</b>: ha a buborékban lévő lap bárhol játékban van, a buborék <b>viselője</b> változik</li><li>+/− <b>Gyula-hatás</b>: a Gyula alján <b>látható</b> főhős változik</li></ol></div>'+
  '<div class="card"><h2>⚖️ Döntetlen</h2><ol class="steps"><li>A <b>kisebb alapérték</b> nyer.</li><li>Az is egyforma? <b>Párbaj:</b> egy-egy lap a kézből, a több <b>kulcs</b> nyer.</li><li>Az is egyforma? A Gyula a pakli <b>aljára</b> kerül.</li></ol><h2 style="font-size:19px;margin-top:18px">🏆 Győzelem</h2><p>'+gyk('ppp')+' &nbsp; '+gyk('pfz')+'</p><p>3 azonos vagy 3 különböző szín. A nemzeti '+gyM('n')+' bármelyik színt pótolja.</p></div></div>'+
